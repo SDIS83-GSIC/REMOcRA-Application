@@ -97,7 +97,10 @@ export const prepareValues = (
       couchePublic: couche.couchePublic,
       coucheActive: couche.coucheActive,
       coucheProxy: couche.coucheProxy,
-      coucheFromGeoserver: couche.coucheFromGeoserver,
+      coucheFromGeoserver:
+        couche.coucheSource === SOURCE_CARTO.OSM
+          ? false
+          : couche.coucheFromGeoserver,
       coucheTuilage: couche.coucheTuilage,
       coucheIconeUrl: couche.coucheIconeUrl,
       coucheLegendeUrl: couche.coucheLegendeUrl,
