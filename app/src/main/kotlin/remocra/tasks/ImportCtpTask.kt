@@ -30,26 +30,30 @@ class ImportCtpTask @Inject constructor(
 
         var nbSucces = 0
         var nbErreurs = 0
-        try {
-            // on désactive les triggers pour éviter le lancer les évènements pour chaque insert,
-            // et notament de la vue v_pei_visite_date
-            // on les lancera à la fin
-            visiteRepository.disableTriggerOnInsertVisite()
+        transactionManager.transactionResult {
+            try {
+                // On désactive le refresh trigger de v_pei_visite_date uniquement pour cette transaction
+                // pour éviter un refresh à chaque insert ; un refresh global est lancé en fin de batch.
+                visiteRepository.skipVisiteRefreshForCurrentTransaction()
 
-            lignesAvecVisite.forEachIndexed { index, ligne ->
-                val peiRef = "PEI ${ligne.codeInsee}-${ligne.numeroInterne}"
-                try {
-                    importCtpUseCase.addVisiteFromImportCtp(ligne.dataVisite!!, userInfo)
-                    nbSucces++
-                    logManager.info("(${index + 1}/$total) Visite intégrée : $peiRef")
-                } catch (e: Exception) {
-                    nbErreurs++
-                    logManager.error("(${index + 1}/$total) Échec d'intégration : $peiRef — ${e.message}")
+                lignesAvecVisite.forEachIndexed { index, ligne ->
+                    val peiRef = "PEI ${ligne.codeInsee}-${ligne.numeroInterne}"
+                    try {
+                        importCtpUseCase.addVisiteFromImportCtp(
+                            visitesData = ligne.dataVisite!!,
+                            userInfo = userInfo,
+                            mainTransactionManager = transactionManager,
+                        )
+                        nbSucces++
+                        logManager.info("(${index + 1}/$total) Visite intégrée : $peiRef")
+                    } catch (e: Exception) {
+                        nbErreurs++
+                        logManager.error("(${index + 1}/$total) Échec d'intégration : $peiRef — ${e.message}")
+                    }
                 }
+            } finally {
+                materializedViewRepository.refreshViewVisites()
             }
-        } finally {
-            visiteRepository.enableTriggerOnInsertVisite()
-            materializedViewRepository.refreshViewVisites()
         }
         logManager.info("Import CTP terminé : $nbSucces succès, $nbErreurs erreur(s) sur $total visite(s)")
         return JobResults()

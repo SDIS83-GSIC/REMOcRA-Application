@@ -384,11 +384,8 @@ class VisiteRepository
             .orderBy(VISITE.DATE.desc())
             .fetch(VISITE.DATE)
 
-    fun disableTriggerOnInsertVisite() =
-        dsl.execute("ALTER TABLE ${VISITE.qualifiedName} DISABLE TRIGGER trg_visite_insert_refresh_pei_visite_date;")
-
-    fun enableTriggerOnInsertVisite() =
-        dsl.execute("ALTER TABLE ${VISITE.qualifiedName} ENABLE TRIGGER trg_visite_insert_refresh_pei_visite_date;")
+    fun skipVisiteRefreshForCurrentTransaction() =
+        dsl.execute("SELECT set_config('remocra.skip_visite_refresh', 'on', true);")
 
     fun visiteTypeExistsAfterSpecifiedDate(peiId: UUID, typeVisite: TypeVisite, visiteDate: ZonedDateTime): Boolean {
         return dsl.fetchExists(
