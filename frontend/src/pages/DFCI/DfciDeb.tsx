@@ -15,7 +15,6 @@ import { hasDroit } from "../../droits.tsx";
 import {
   DfciDebEntity,
   listTypeDebroussaillement,
-  listTypeProgramme,
   listTypeTravaux,
 } from "../../Entities/DfciDebEntity.tsx";
 import TYPE_DROIT from "../../enums/DroitEnum.tsx";
@@ -193,7 +192,6 @@ const DfciDeb = ({ readOnly }: { readOnly: boolean }) => {
                   : undefined
               }
               disabled={isDisabled}
-              required={false}
               setFieldValue={setFieldValue}
             />
           </Row>
@@ -216,20 +214,11 @@ const DfciDeb = ({ readOnly }: { readOnly: boolean }) => {
             />
           </Row>
           <Row>
-            <SelectForm
+            <TextInput
               name="dfciDebProgramme"
-              listIdCodeLibelle={listTypeProgramme}
               label="Type de programmation"
-              defaultValue={
-                values.dfciDebProgramme
-                  ? listTypeProgramme.find(
-                      (e) => e.id === values.dfciDebProgramme,
-                    )
-                  : undefined
-              }
               disabled={isDisabled}
               required={false}
-              setFieldValue={setFieldValue}
             />
           </Row>
           <Row>
@@ -245,7 +234,6 @@ const DfciDeb = ({ readOnly }: { readOnly: boolean }) => {
                   : undefined
               }
               disabled={isDisabled}
-              required={false}
               setFieldValue={setFieldValue}
             />
           </Row>
@@ -262,7 +250,6 @@ const DfciDeb = ({ readOnly }: { readOnly: boolean }) => {
                   : undefined
               }
               disabled={true}
-              required={false}
             />
           </Row>
           <Row>

@@ -29,15 +29,15 @@ export const listTypeEquipement = idCodeLibelleFromEnum(TypeEquipement);
 
 export type DfciPanneauEntity = {
   dfciPanneauId: string;
-  dfciPanneauType: TypePanneau;
-  dfciPanneauEtat: boolean;
-  dfciPanneauBzero: TypeBZero;
-  dfciPanneauDateGps: Date;
-  dfciPanneauPosition: TypePosition;
-  dfciPanneauEquipement: TypeEquipement;
+  dfciPanneauType: TypePanneau | null;
+  dfciPanneauEtat: boolean | null;
+  dfciPanneauBzero: TypeBZero | null;
+  dfciPanneauDateGps: Date | null;
+  dfciPanneauPosition: TypePosition | null;
+  dfciPanneauEquipement: TypeEquipement | null;
   dfciPanneauDfciPisteId: string;
-  dfciPanneauNumPiste: boolean;
-  dfciPanneauLibellePiste: boolean;
+  dfciPanneauNumPiste: boolean | null;
+  dfciPanneauLibellePiste: boolean | null;
   dfciPanneauRemarque: string | null;
   dfciPanneauGeometrie: string;
   dfciPanneauCode: string;

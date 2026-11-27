@@ -1,5 +1,5 @@
 import { idCodeLibelleFromEnum } from "../utils/idCodeLibelleFromEnum.tsx";
-import { TypeProgramme, TypeTravaux } from "./DfciPisteEntity.tsx";
+import { TypeTravaux } from "./DfciPisteEntity.tsx";
 
 export enum TypeDebroussaillement {
   DFCI = "DFCI",
@@ -8,7 +8,6 @@ export enum TypeDebroussaillement {
 }
 
 export const listTypeTravaux = idCodeLibelleFromEnum(TypeTravaux);
-export const listTypeProgramme = idCodeLibelleFromEnum(TypeProgramme);
 export const listTypeDebroussaillement = idCodeLibelleFromEnum(
   TypeDebroussaillement,
 );
@@ -25,7 +24,7 @@ export type DfciDebEntity = {
   dfciDebType: TypeDebroussaillement;
   dfciDebGeometrie: string;
   dfciDebRemarque: string | null;
-  dfciDebProgramme: TypeProgramme | null;
+  dfciDebProgramme: string | null;
   dfciDebTravaux: TypeTravaux | null;
   dfciDebDfciMassifId: string;
   dfciDebDfciOuvrageId: string | null;

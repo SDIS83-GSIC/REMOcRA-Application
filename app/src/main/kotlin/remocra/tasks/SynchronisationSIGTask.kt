@@ -69,7 +69,7 @@ constructor(
         /** Récupération des informations coté SIG : */
         logManager.info("Récupération des données à synchroniser")
         val startRecuperation = timeSource.markNow()
-        listeTableASynchroniser.forEach { tableASynchroniser ->
+        listeTableASynchroniser.sortedBy { it.typeSynchronisation.ordre }.forEach { tableASynchroniser ->
             val isStockageSimple = tableASynchroniser.typeSynchronisation == TypeSynchronisation.STOCKAGE_SIMPLE
             val startSynchroTable = timeSource.markNow()
             // [SIG] Récupération de la structure de la table
@@ -303,7 +303,11 @@ constructor(
             TypeSynchronisation.MISE_A_JOUR_DFCI_CATEGORIE_PISTE -> dfciCategoriePisteRepository.dropViewForEntrepotSig()
             TypeSynchronisation.MISE_A_JOUR_DFCI_PRESTATAIRE -> dfciPrestataireRepository.dropViewForEntrepotSig()
             TypeSynchronisation.MISE_A_JOUR_DFCI_OUVRAGE -> dfciOuvrageRepository.dropViewForEntrepotSig()
-            TypeSynchronisation.MISE_A_JOUR_REMOCRA_DFCI_PISTE -> dfciPistesRepository.dropViewForEntrepotSig()
+            TypeSynchronisation.MISE_A_JOUR_REMOCRA_DFCI_PISTE -> {
+                dfciAiresRepository.dropViewForEntrepotSig()
+                dfciPanneauRepository.dropViewForEntrepotSig()
+                dfciPistesRepository.dropViewForEntrepotSig()
+            }
             TypeSynchronisation.MISE_A_JOUR_REMOCRA_DFCI_DEB -> dfciDebRepository.dropViewForEntrepotSig()
             TypeSynchronisation.MISE_A_JOUR_REMOCRA_DFCI_AIRE -> dfciAiresRepository.dropViewForEntrepotSig()
             TypeSynchronisation.MISE_A_JOUR_REMOCRA_DFCI_PANNEAU -> dfciPanneauRepository.dropViewForEntrepotSig()

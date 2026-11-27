@@ -33,7 +33,6 @@ import remocra.db.jooq.remocra.enums.TypeCroisement
 import remocra.db.jooq.remocra.enums.TypeFoncier
 import remocra.db.jooq.remocra.enums.TypeImpasse
 import remocra.db.jooq.remocra.enums.TypeImpraticabilite
-import remocra.db.jooq.remocra.enums.TypeProgramme
 import remocra.db.jooq.remocra.enums.TypeTravaux
 import remocra.db.jooq.remocra.enums.TypeVoie
 import remocra.db.jooq.remocra.keys.DFCI_AIRE__DFCI_AIRE_DFCI_AIRE_DFCI_PISTE_ID_FKEY
@@ -122,12 +121,12 @@ open class DfciPiste(
     /**
      * The column <code>remocra.dfci_piste.dfci_piste_circulation</code>.
      */
-    val CIRCULATION: TableField<Record, Boolean?> = createField(DSL.name("dfci_piste_circulation"), SQLDataType.BOOLEAN.nullable(false), this, "")
+    val CIRCULATION: TableField<Record, Boolean?> = createField(DSL.name("dfci_piste_circulation"), SQLDataType.BOOLEAN, this, "")
 
     /**
      * The column <code>remocra.dfci_piste.dfci_piste_date_gps</code>.
      */
-    val DATE_GPS: TableField<Record, ZonedDateTime?> = createField(DSL.name("dfci_piste_date_gps"), SQLDataType.TIMESTAMPWITHTIMEZONE(6).nullable(false), this, "", ZonedDateTimeBinding())
+    val DATE_GPS: TableField<Record, ZonedDateTime?> = createField(DSL.name("dfci_piste_date_gps"), SQLDataType.TIMESTAMPWITHTIMEZONE(6), this, "", ZonedDateTimeBinding())
 
     /**
      * The column <code>remocra.dfci_piste.dfci_piste_libelle</code>.
@@ -142,7 +141,7 @@ open class DfciPiste(
     /**
      * The column <code>remocra.dfci_piste.dfci_piste_ouverture</code>.
      */
-    val OUVERTURE: TableField<Record, Boolean?> = createField(DSL.name("dfci_piste_ouverture"), SQLDataType.BOOLEAN.nullable(false), this, "")
+    val OUVERTURE: TableField<Record, Boolean?> = createField(DSL.name("dfci_piste_ouverture"), SQLDataType.BOOLEAN, this, "")
 
     /**
      * The column <code>remocra.dfci_piste.dfci_piste_est_dfci</code>.
@@ -152,17 +151,17 @@ open class DfciPiste(
     /**
      * The column <code>remocra.dfci_piste.dfci_piste_retournement</code>.
      */
-    val RETOURNEMENT: TableField<Record, Boolean?> = createField(DSL.name("dfci_piste_retournement"), SQLDataType.BOOLEAN.nullable(false), this, "")
+    val RETOURNEMENT: TableField<Record, Boolean?> = createField(DSL.name("dfci_piste_retournement"), SQLDataType.BOOLEAN, this, "")
 
     /**
      * The column <code>remocra.dfci_piste.dfci_piste_num_troncon</code>.
      */
-    val NUM_TRONCON: TableField<Record, Int?> = createField(DSL.name("dfci_piste_num_troncon"), SQLDataType.INTEGER.nullable(false), this, "")
+    val NUM_TRONCON: TableField<Record, Int?> = createField(DSL.name("dfci_piste_num_troncon"), SQLDataType.INTEGER, this, "")
 
     /**
      * The column <code>remocra.dfci_piste.dfci_piste_num_objectif</code>.
      */
-    val NUM_OBJECTIF: TableField<Record, Int?> = createField(DSL.name("dfci_piste_num_objectif"), SQLDataType.INTEGER, this, "")
+    val NUM_OBJECTIF: TableField<Record, String?> = createField(DSL.name("dfci_piste_num_objectif"), SQLDataType.CLOB, this, "")
 
     /**
      * The column <code>remocra.dfci_piste.dfci_piste_libelle_objectif</code>.
@@ -192,7 +191,7 @@ open class DfciPiste(
     /**
      * The column <code>remocra.dfci_piste.dfci_piste_impasse</code>.
      */
-    val IMPASSE: TableField<Record, TypeImpasse?> = createField(DSL.name("dfci_piste_impasse"), SQLDataType.VARCHAR.nullable(false).asEnumDataType(TypeImpasse::class.java), this, "")
+    val IMPASSE: TableField<Record, TypeImpasse?> = createField(DSL.name("dfci_piste_impasse"), SQLDataType.VARCHAR.asEnumDataType(TypeImpasse::class.java), this, "")
 
     /**
      * The column <code>remocra.dfci_piste.dfci_piste_foncier</code>.
@@ -202,17 +201,17 @@ open class DfciPiste(
     /**
      * The column <code>remocra.dfci_piste.dfci_piste_croisement</code>.
      */
-    val CROISEMENT: TableField<Record, TypeCroisement?> = createField(DSL.name("dfci_piste_croisement"), SQLDataType.VARCHAR.nullable(false).asEnumDataType(TypeCroisement::class.java), this, "")
+    val CROISEMENT: TableField<Record, TypeCroisement?> = createField(DSL.name("dfci_piste_croisement"), SQLDataType.VARCHAR.asEnumDataType(TypeCroisement::class.java), this, "")
 
     /**
      * The column <code>remocra.dfci_piste.dfci_piste_programme</code>.
      */
-    val PROGRAMME: TableField<Record, TypeProgramme?> = createField(DSL.name("dfci_piste_programme"), SQLDataType.VARCHAR.asEnumDataType(TypeProgramme::class.java), this, "")
+    val PROGRAMME: TableField<Record, String?> = createField(DSL.name("dfci_piste_programme"), SQLDataType.CLOB, this, "")
 
     /**
      * The column <code>remocra.dfci_piste.dfci_piste_praticabilite</code>.
      */
-    val PRATICABILITE: TableField<Record, Boolean?> = createField(DSL.name("dfci_piste_praticabilite"), SQLDataType.BOOLEAN.nullable(false), this, "")
+    val PRATICABILITE: TableField<Record, Boolean?> = createField(DSL.name("dfci_piste_praticabilite"), SQLDataType.BOOLEAN, this, "")
 
     /**
      * The column <code>remocra.dfci_piste.dfci_piste_remarque</code>.
@@ -223,12 +222,12 @@ open class DfciPiste(
      * The column
      * <code>remocra.dfci_piste.dfci_piste_dfci_categorie_piste_id</code>.
      */
-    val DFCI_CATEGORIE_PISTE_ID: TableField<Record, UUID?> = createField(DSL.name("dfci_piste_dfci_categorie_piste_id"), SQLDataType.UUID.nullable(false), this, "")
+    val DFCI_CATEGORIE_PISTE_ID: TableField<Record, UUID?> = createField(DSL.name("dfci_piste_dfci_categorie_piste_id"), SQLDataType.UUID, this, "")
 
     /**
      * The column <code>remocra.dfci_piste.dfci_piste_dfci_massif_id</code>.
      */
-    val DFCI_MASSIF_ID: TableField<Record, UUID?> = createField(DSL.name("dfci_piste_dfci_massif_id"), SQLDataType.UUID.nullable(false), this, "")
+    val DFCI_MASSIF_ID: TableField<Record, UUID?> = createField(DSL.name("dfci_piste_dfci_massif_id"), SQLDataType.UUID, this, "")
 
     /**
      * The column

@@ -8,7 +8,6 @@ import remocra.db.jooq.remocra.enums.TypeCroisement
 import remocra.db.jooq.remocra.enums.TypeFoncier
 import remocra.db.jooq.remocra.enums.TypeImpasse
 import remocra.db.jooq.remocra.enums.TypeImpraticabilite
-import remocra.db.jooq.remocra.enums.TypeProgramme
 import remocra.db.jooq.remocra.enums.TypeTravaux
 import remocra.db.jooq.remocra.enums.TypeVoie
 import java.io.Serializable
@@ -31,28 +30,28 @@ data class DfciPiste(
     val dfciPisteAdresse: String?,
     val dfciPisteAnneeProgramme: Int?,
     val dfciPisteAnneeTravaux: Int?,
-    val dfciPisteCirculation: Boolean,
-    val dfciPisteDateGps: ZonedDateTime,
+    val dfciPisteCirculation: Boolean?,
+    val dfciPisteDateGps: ZonedDateTime?,
     val dfciPisteLibelle: String,
     val dfciPisteNumero: String,
-    val dfciPisteOuverture: Boolean,
+    val dfciPisteOuverture: Boolean?,
     val dfciPisteEstDfci: Boolean,
-    val dfciPisteRetournement: Boolean,
-    val dfciPisteNumTroncon: Int,
-    val dfciPisteNumObjectif: Int?,
+    val dfciPisteRetournement: Boolean?,
+    val dfciPisteNumTroncon: Int?,
+    val dfciPisteNumObjectif: String?,
     val dfciPisteLibelleObjectif: String?,
     val dfciPisteGeometrie: Geometry,
     val dfciPisteImpraticabilite: TypeImpraticabilite?,
     val dfciPisteTravaux: TypeTravaux?,
     val dfciPisteVoie: TypeVoie,
-    val dfciPisteImpasse: TypeImpasse,
+    val dfciPisteImpasse: TypeImpasse?,
     val dfciPisteFoncier: TypeFoncier?,
-    val dfciPisteCroisement: TypeCroisement,
-    val dfciPisteProgramme: TypeProgramme?,
-    val dfciPistePraticabilite: Boolean,
+    val dfciPisteCroisement: TypeCroisement?,
+    val dfciPisteProgramme: String?,
+    val dfciPistePraticabilite: Boolean?,
     val dfciPisteRemarque: String?,
-    val dfciPisteDfciCategoriePisteId: UUID,
-    val dfciPisteDfciMassifId: UUID,
+    val dfciPisteDfciCategoriePisteId: UUID?,
+    val dfciPisteDfciMassifId: UUID?,
     val dfciPisteDfciPrestataireId: UUID?,
     val dfciPisteDfciOuvrageId: UUID?,
     val dfciPisteCode: String,
@@ -94,10 +93,18 @@ data class DfciPiste(
         } else if (this.dfciPisteAnneeTravaux != o.dfciPisteAnneeTravaux) {
             return false
         }
-        if (this.dfciPisteCirculation != o.dfciPisteCirculation) {
+        if (this.dfciPisteCirculation == null) {
+            if (o.dfciPisteCirculation != null) {
+                return false
+            }
+        } else if (this.dfciPisteCirculation != o.dfciPisteCirculation) {
             return false
         }
-        if (this.dfciPisteDateGps != o.dfciPisteDateGps) {
+        if (this.dfciPisteDateGps == null) {
+            if (o.dfciPisteDateGps != null) {
+                return false
+            }
+        } else if (this.dfciPisteDateGps != o.dfciPisteDateGps) {
             return false
         }
         if (this.dfciPisteLibelle != o.dfciPisteLibelle) {
@@ -106,16 +113,28 @@ data class DfciPiste(
         if (this.dfciPisteNumero != o.dfciPisteNumero) {
             return false
         }
-        if (this.dfciPisteOuverture != o.dfciPisteOuverture) {
+        if (this.dfciPisteOuverture == null) {
+            if (o.dfciPisteOuverture != null) {
+                return false
+            }
+        } else if (this.dfciPisteOuverture != o.dfciPisteOuverture) {
             return false
         }
         if (this.dfciPisteEstDfci != o.dfciPisteEstDfci) {
             return false
         }
-        if (this.dfciPisteRetournement != o.dfciPisteRetournement) {
+        if (this.dfciPisteRetournement == null) {
+            if (o.dfciPisteRetournement != null) {
+                return false
+            }
+        } else if (this.dfciPisteRetournement != o.dfciPisteRetournement) {
             return false
         }
-        if (this.dfciPisteNumTroncon != o.dfciPisteNumTroncon) {
+        if (this.dfciPisteNumTroncon == null) {
+            if (o.dfciPisteNumTroncon != null) {
+                return false
+            }
+        } else if (this.dfciPisteNumTroncon != o.dfciPisteNumTroncon) {
             return false
         }
         if (this.dfciPisteNumObjectif == null) {
@@ -152,7 +171,11 @@ data class DfciPiste(
         if (this.dfciPisteVoie != o.dfciPisteVoie) {
             return false
         }
-        if (this.dfciPisteImpasse != o.dfciPisteImpasse) {
+        if (this.dfciPisteImpasse == null) {
+            if (o.dfciPisteImpasse != null) {
+                return false
+            }
+        } else if (this.dfciPisteImpasse != o.dfciPisteImpasse) {
             return false
         }
         if (this.dfciPisteFoncier == null) {
@@ -162,7 +185,11 @@ data class DfciPiste(
         } else if (this.dfciPisteFoncier != o.dfciPisteFoncier) {
             return false
         }
-        if (this.dfciPisteCroisement != o.dfciPisteCroisement) {
+        if (this.dfciPisteCroisement == null) {
+            if (o.dfciPisteCroisement != null) {
+                return false
+            }
+        } else if (this.dfciPisteCroisement != o.dfciPisteCroisement) {
             return false
         }
         if (this.dfciPisteProgramme == null) {
@@ -172,7 +199,11 @@ data class DfciPiste(
         } else if (this.dfciPisteProgramme != o.dfciPisteProgramme) {
             return false
         }
-        if (this.dfciPistePraticabilite != o.dfciPistePraticabilite) {
+        if (this.dfciPistePraticabilite == null) {
+            if (o.dfciPistePraticabilite != null) {
+                return false
+            }
+        } else if (this.dfciPistePraticabilite != o.dfciPistePraticabilite) {
             return false
         }
         if (this.dfciPisteRemarque == null) {
@@ -182,10 +213,18 @@ data class DfciPiste(
         } else if (this.dfciPisteRemarque != o.dfciPisteRemarque) {
             return false
         }
-        if (this.dfciPisteDfciCategoriePisteId != o.dfciPisteDfciCategoriePisteId) {
+        if (this.dfciPisteDfciCategoriePisteId == null) {
+            if (o.dfciPisteDfciCategoriePisteId != null) {
+                return false
+            }
+        } else if (this.dfciPisteDfciCategoriePisteId != o.dfciPisteDfciCategoriePisteId) {
             return false
         }
-        if (this.dfciPisteDfciMassifId != o.dfciPisteDfciMassifId) {
+        if (this.dfciPisteDfciMassifId == null) {
+            if (o.dfciPisteDfciMassifId != null) {
+                return false
+            }
+        } else if (this.dfciPisteDfciMassifId != o.dfciPisteDfciMassifId) {
             return false
         }
         if (this.dfciPisteDfciPrestataireId == null) {
@@ -218,28 +257,28 @@ data class DfciPiste(
         result = prime * result + (if (this.dfciPisteAdresse == null) 0 else this.dfciPisteAdresse.hashCode())
         result = prime * result + (if (this.dfciPisteAnneeProgramme == null) 0 else this.dfciPisteAnneeProgramme.hashCode())
         result = prime * result + (if (this.dfciPisteAnneeTravaux == null) 0 else this.dfciPisteAnneeTravaux.hashCode())
-        result = prime * result + this.dfciPisteCirculation.hashCode()
-        result = prime * result + this.dfciPisteDateGps.hashCode()
+        result = prime * result + (if (this.dfciPisteCirculation == null) 0 else this.dfciPisteCirculation.hashCode())
+        result = prime * result + (if (this.dfciPisteDateGps == null) 0 else this.dfciPisteDateGps.hashCode())
         result = prime * result + this.dfciPisteLibelle.hashCode()
         result = prime * result + this.dfciPisteNumero.hashCode()
-        result = prime * result + this.dfciPisteOuverture.hashCode()
+        result = prime * result + (if (this.dfciPisteOuverture == null) 0 else this.dfciPisteOuverture.hashCode())
         result = prime * result + this.dfciPisteEstDfci.hashCode()
-        result = prime * result + this.dfciPisteRetournement.hashCode()
-        result = prime * result + this.dfciPisteNumTroncon.hashCode()
+        result = prime * result + (if (this.dfciPisteRetournement == null) 0 else this.dfciPisteRetournement.hashCode())
+        result = prime * result + (if (this.dfciPisteNumTroncon == null) 0 else this.dfciPisteNumTroncon.hashCode())
         result = prime * result + (if (this.dfciPisteNumObjectif == null) 0 else this.dfciPisteNumObjectif.hashCode())
         result = prime * result + (if (this.dfciPisteLibelleObjectif == null) 0 else this.dfciPisteLibelleObjectif.hashCode())
         result = prime * result + this.dfciPisteGeometrie.hashCode()
         result = prime * result + (if (this.dfciPisteImpraticabilite == null) 0 else this.dfciPisteImpraticabilite.hashCode())
         result = prime * result + (if (this.dfciPisteTravaux == null) 0 else this.dfciPisteTravaux.hashCode())
         result = prime * result + this.dfciPisteVoie.hashCode()
-        result = prime * result + this.dfciPisteImpasse.hashCode()
+        result = prime * result + (if (this.dfciPisteImpasse == null) 0 else this.dfciPisteImpasse.hashCode())
         result = prime * result + (if (this.dfciPisteFoncier == null) 0 else this.dfciPisteFoncier.hashCode())
-        result = prime * result + this.dfciPisteCroisement.hashCode()
+        result = prime * result + (if (this.dfciPisteCroisement == null) 0 else this.dfciPisteCroisement.hashCode())
         result = prime * result + (if (this.dfciPisteProgramme == null) 0 else this.dfciPisteProgramme.hashCode())
-        result = prime * result + this.dfciPistePraticabilite.hashCode()
+        result = prime * result + (if (this.dfciPistePraticabilite == null) 0 else this.dfciPistePraticabilite.hashCode())
         result = prime * result + (if (this.dfciPisteRemarque == null) 0 else this.dfciPisteRemarque.hashCode())
-        result = prime * result + this.dfciPisteDfciCategoriePisteId.hashCode()
-        result = prime * result + this.dfciPisteDfciMassifId.hashCode()
+        result = prime * result + (if (this.dfciPisteDfciCategoriePisteId == null) 0 else this.dfciPisteDfciCategoriePisteId.hashCode())
+        result = prime * result + (if (this.dfciPisteDfciMassifId == null) 0 else this.dfciPisteDfciMassifId.hashCode())
         result = prime * result + (if (this.dfciPisteDfciPrestataireId == null) 0 else this.dfciPisteDfciPrestataireId.hashCode())
         result = prime * result + (if (this.dfciPisteDfciOuvrageId == null) 0 else this.dfciPisteDfciOuvrageId.hashCode())
         result = prime * result + this.dfciPisteCode.hashCode()

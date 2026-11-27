@@ -29,7 +29,6 @@ import remocra.db.jooq.remocra.enums.TypeCroisement
 import remocra.db.jooq.remocra.enums.TypeFoncier
 import remocra.db.jooq.remocra.enums.TypeImpasse
 import remocra.db.jooq.remocra.enums.TypeImpraticabilite
-import remocra.db.jooq.remocra.enums.TypeProgramme
 import remocra.db.jooq.remocra.enums.TypeTravaux
 import remocra.db.jooq.remocra.enums.TypeVoie
 import java.time.ZonedDateTime
@@ -189,7 +188,7 @@ open class VDfciPisteSig(
      * The column
      * <code>entrepotsig.v_dfci_piste_sig.v_dfci_piste_sig_num_objectif</code>.
      */
-    val NUM_OBJECTIF: TableField<Record, Int?> = createField(DSL.name("v_dfci_piste_sig_num_objectif"), SQLDataType.INTEGER, this, "")
+    val NUM_OBJECTIF: TableField<Record, String?> = createField(DSL.name("v_dfci_piste_sig_num_objectif"), SQLDataType.CLOB, this, "")
 
     /**
      * The column
@@ -243,7 +242,7 @@ open class VDfciPisteSig(
      * The column
      * <code>entrepotsig.v_dfci_piste_sig.v_dfci_piste_sig_programme</code>.
      */
-    val PROGRAMME: TableField<Record, TypeProgramme?> = createField(DSL.name("v_dfci_piste_sig_programme"), SQLDataType.VARCHAR.asEnumDataType(TypeProgramme::class.java), this, "")
+    val PROGRAMME: TableField<Record, String?> = createField(DSL.name("v_dfci_piste_sig_programme"), SQLDataType.CLOB, this, "")
 
     /**
      * The column

@@ -5,7 +5,6 @@ package remocra.db.jooq.remocra.tables.pojos
 
 import org.locationtech.jts.geom.Geometry
 import remocra.db.jooq.remocra.enums.TypeDebroussaillement
-import remocra.db.jooq.remocra.enums.TypeProgramme
 import remocra.db.jooq.remocra.enums.TypeTravaux
 import java.io.Serializable
 import java.util.UUID
@@ -32,7 +31,7 @@ data class DfciDeb(
     val dfciDebSurface: Double,
     val dfciDebGeometrie: Geometry,
     val dfciDebType: TypeDebroussaillement,
-    val dfciDebProgramme: TypeProgramme?,
+    val dfciDebProgramme: String?,
     val dfciDebTravaux: TypeTravaux?,
     val dfciDebRemarque: String?,
     val dfciDebDfciMassifId: UUID,

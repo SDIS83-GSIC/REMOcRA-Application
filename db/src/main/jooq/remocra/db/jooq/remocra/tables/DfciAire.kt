@@ -29,6 +29,7 @@ import remocra.db.jooq.bindings.GeometryBinding
 import remocra.db.jooq.bindings.ZonedDateTimeBinding
 import remocra.db.jooq.remocra.Remocra
 import remocra.db.jooq.remocra.enums.TypeAire
+import remocra.db.jooq.remocra.enums.TypeAmenagement
 import remocra.db.jooq.remocra.keys.DFCI_AIRE_DFCI_AIRE_CODE_KEY
 import remocra.db.jooq.remocra.keys.DFCI_AIRE_PKEY
 import remocra.db.jooq.remocra.keys.DFCI_AIRE__DFCI_AIRE_DFCI_AIRE_DFCI_PISTE_ID_FKEY
@@ -88,14 +89,9 @@ open class DfciAire(
     val ID: TableField<Record, UUID?> = createField(DSL.name("dfci_aire_id"), SQLDataType.UUID.nullable(false), this, "")
 
     /**
-     * The column <code>remocra.dfci_aire.dfci_aire_amenagement</code>.
-     */
-    val AMENAGEMENT: TableField<Record, Boolean?> = createField(DSL.name("dfci_aire_amenagement"), SQLDataType.BOOLEAN.nullable(false), this, "")
-
-    /**
      * The column <code>remocra.dfci_aire.dfci_aire_date_gps</code>.
      */
-    val DATE_GPS: TableField<Record, ZonedDateTime?> = createField(DSL.name("dfci_aire_date_gps"), SQLDataType.TIMESTAMPWITHTIMEZONE(6).nullable(false), this, "", ZonedDateTimeBinding())
+    val DATE_GPS: TableField<Record, ZonedDateTime?> = createField(DSL.name("dfci_aire_date_gps"), SQLDataType.TIMESTAMPWITHTIMEZONE(6), this, "", ZonedDateTimeBinding())
 
     /**
      * The column <code>remocra.dfci_aire.dfci_aire_grande_dimension</code>.
@@ -136,6 +132,11 @@ open class DfciAire(
      * The column <code>remocra.dfci_aire.dfci_aire_version</code>.
      */
     val VERSION: TableField<Record, Int?> = createField(DSL.name("dfci_aire_version"), SQLDataType.INTEGER.nullable(false), this, "")
+
+    /**
+     * The column <code>remocra.dfci_aire.dfci_aire_amenagement</code>.
+     */
+    val AMENAGEMENT: TableField<Record, TypeAmenagement?> = createField(DSL.name("dfci_aire_amenagement"), SQLDataType.VARCHAR.asEnumDataType(TypeAmenagement::class.java), this, "")
 
     private constructor(alias: Name, aliased: Table<Record>?) : this(alias, null, null, null, aliased, null, null)
     private constructor(alias: Name, aliased: Table<Record>?, parameters: Array<Field<*>?>?) : this(alias, null, null, null, aliased, parameters, null)

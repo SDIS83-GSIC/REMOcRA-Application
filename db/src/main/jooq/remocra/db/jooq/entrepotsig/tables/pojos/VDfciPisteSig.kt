@@ -8,7 +8,6 @@ import remocra.db.jooq.remocra.enums.TypeCroisement
 import remocra.db.jooq.remocra.enums.TypeFoncier
 import remocra.db.jooq.remocra.enums.TypeImpasse
 import remocra.db.jooq.remocra.enums.TypeImpraticabilite
-import remocra.db.jooq.remocra.enums.TypeProgramme
 import remocra.db.jooq.remocra.enums.TypeTravaux
 import remocra.db.jooq.remocra.enums.TypeVoie
 import java.io.Serializable
@@ -39,7 +38,7 @@ data class VDfciPisteSig(
     val vDfciPisteSigEstDfci: Boolean?,
     val vDfciPisteSigRetournement: Boolean?,
     val vDfciPisteSigNumTroncon: Int?,
-    val vDfciPisteSigNumObjectif: Int?,
+    val vDfciPisteSigNumObjectif: String?,
     val vDfciPisteSigLibelleObjectif: String?,
     val vDfciPisteSigGeometrie: Geometry?,
     val vDfciPisteSigImpraticabilite: TypeImpraticabilite?,
@@ -48,7 +47,7 @@ data class VDfciPisteSig(
     val vDfciPisteSigImpasse: TypeImpasse?,
     val vDfciPisteSigFoncier: TypeFoncier?,
     val vDfciPisteSigCroisement: TypeCroisement?,
-    val vDfciPisteSigProgramme: TypeProgramme?,
+    val vDfciPisteSigProgramme: String?,
     val vDfciPisteSigPraticabilite: Boolean?,
     val vDfciPisteSigRemarque: String?,
     val vDfciPisteSigCode: String?,

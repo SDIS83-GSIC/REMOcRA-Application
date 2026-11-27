@@ -8,15 +8,21 @@ export enum TypeAire {
   RETOURNEMENT = "Retournement",
 }
 
+export enum TypeAmenagement {
+  AMENAGEE = "Aménagée",
+  NATURELLE = "Naturelle",
+}
+
 export const listTypeAire = idCodeLibelleFromEnum(TypeAire);
+export const listTypeAmenagement = idCodeLibelleFromEnum(TypeAmenagement);
 
 /**
  * Type représentant les données d'une aire
  */
 export type DfciAireEntity = {
   dfciAireId: string;
-  dfciAireAmenagement: boolean;
-  dfciAireDateGps: Date;
+  dfciAireAmenagement: TypeAmenagement | null;
+  dfciAireDateGps: Date | null;
   dfciAireGrandeDimension: number;
   dfciAirePetiteDimension: number;
   dfciAireType: TypeAire;

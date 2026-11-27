@@ -19,15 +19,14 @@ import {
   listTypeFoncier,
   listTypeImpasse,
   listTypeImpraticabilite,
-  listTypeProgramme,
   listTypeTravaux,
   listTypeVoie,
 } from "../../Entities/DfciPisteEntity.tsx";
 import TYPE_DROIT from "../../enums/DroitEnum.tsx";
 import url from "../../module/fetch.tsx";
 import {
+  date,
   requiredBoolean,
-  requiredDate,
   requiredString,
 } from "../../module/validators.tsx";
 import { formatForDateInput } from "../../utils/formatDateUtils.tsx";
@@ -80,7 +79,7 @@ export const prepareVariablesPiste = (values: DfciPisteEntity) => ({
   dfciPisteOuverture: values.dfciPisteOuverture,
   dfciPisteEstDfci: values.dfciPisteEstDfci,
   dfciPisteRetournement: values.dfciPisteRetournement,
-  dfciPisteNumTroncon: values.dfciPisteNumTroncon,
+  dfciPisteNumTroncon: values.dfciPisteNumTroncon ?? null,
   dfciPisteNumObjectif: values.dfciPisteNumObjectif ?? null,
   dfciPisteLibelleObjectif: values.dfciPisteLibelleObjectif ?? null,
   dfciPistePraticabilite: values.dfciPistePraticabilite,
@@ -89,12 +88,12 @@ export const prepareVariablesPiste = (values: DfciPisteEntity) => ({
   dfciPisteGeometrie: values.dfciPisteGeometrie,
   dfciPisteTravaux: values.dfciPisteTravaux ?? null,
   dfciPisteVoie: values.dfciPisteVoie,
-  dfciPisteImpasse: values.dfciPisteImpasse,
+  dfciPisteImpasse: values.dfciPisteImpasse ?? null,
   dfciPisteFoncier: values.dfciPisteFoncier ?? null,
-  dfciPisteCroisement: values.dfciPisteCroisement,
+  dfciPisteCroisement: values.dfciPisteCroisement ?? null,
   dfciPisteProgramme: values.dfciPisteProgramme ?? null,
-  dfciPisteDfciCategoriePisteId: values.dfciPisteDfciCategoriePisteId,
-  dfciPisteDfciMassifId: values.dfciPisteDfciMassifId,
+  dfciPisteDfciCategoriePisteId: values.dfciPisteDfciCategoriePisteId ?? null,
+  dfciPisteDfciMassifId: values.dfciPisteDfciMassifId ?? null,
   dfciPisteDfciPrestataireId: values.dfciPisteDfciPrestataireId ?? null,
   dfciPisteDfciOuvrageId: values.dfciPisteDfciOuvrageId ?? null,
   dfciPisteCode: values.dfciPisteCode,
@@ -106,25 +105,25 @@ export const validationSchemaDfciPiste = object({
   dfciPisteAnneeProgramme: number().nullable(),
   dfciPisteAnneeTravaux: number().nullable(),
   dfciPisteCirculation: requiredBoolean,
-  dfciPisteDateGps: requiredDate,
+  dfciPisteDateGps: date,
   dfciPisteLibelle: requiredString,
   dfciPisteNumero: requiredString,
   dfciPisteOuverture: requiredBoolean,
   dfciPisteEstDfci: requiredBoolean,
   dfciPisteRetournement: requiredBoolean,
-  dfciPisteNumTroncon: number(),
-  dfciPisteNumObjectif: number().nullable(),
+  dfciPisteNumTroncon: number().nullable(),
+  dfciPisteNumObjectif: string().nullable(),
   dfciPisteLibelleObjectif: string().nullable(),
   dfciPistePraticabilite: requiredBoolean,
   dfciPisteImpraticabilite: string().nullable(),
   dfciPisteTravaux: string().nullable(),
   dfciPisteVoie: string(),
-  dfciPisteImpasse: string(),
+  dfciPisteImpasse: string().nullable(),
   dfciPisteFoncier: string().nullable(),
-  dfciPisteCroisement: string(),
+  dfciPisteCroisement: string().nullable(),
   dfciPisteProgramme: string().nullable(),
-  dfciPisteDfciCategoriePisteId: string(),
-  dfciPisteDfciMassifId: string(),
+  dfciPisteDfciCategoriePisteId: string().nullable(),
+  dfciPisteDfciMassifId: string().nullable(),
   dfciPisteDfciPrestataireId: string().nullable(),
   dfciPisteDfciOuvrageId: string().nullable(),
 });
@@ -185,7 +184,6 @@ const DfciPiste = ({ readOnly }: { readOnly: boolean }) => {
                   : undefined
               }
               disabled={true}
-              required={true}
             />
           </Row>
           <Row>
@@ -210,7 +208,6 @@ const DfciPiste = ({ readOnly }: { readOnly: boolean }) => {
                   : undefined
               }
               disabled={true}
-              required={true}
             />
           </Row>
           <Row>
@@ -219,7 +216,7 @@ const DfciPiste = ({ readOnly }: { readOnly: boolean }) => {
               label="Date GPS"
               readOnly={true}
               value={values.dfciPisteDateGps}
-              required={true}
+              required={false}
             />
           </Row>
           <Row>
@@ -228,7 +225,6 @@ const DfciPiste = ({ readOnly }: { readOnly: boolean }) => {
               label="Est une piste DFCI"
               disabled={true}
               checked={values.dfciPisteEstDfci}
-              required={true}
             />
           </Row>
           <Row>
@@ -236,8 +232,7 @@ const DfciPiste = ({ readOnly }: { readOnly: boolean }) => {
               name="dfciPisteCirculation"
               label="Circulation praticable"
               disabled={true}
-              checked={values.dfciPisteCirculation}
-              required={true}
+              checked={values.dfciPisteCirculation ?? false}
             />
           </Row>
           <Row>
@@ -245,8 +240,7 @@ const DfciPiste = ({ readOnly }: { readOnly: boolean }) => {
               name="dfciPistePraticabilite"
               label="Praticabilité"
               disabled={isDisabled}
-              checked={values.dfciPistePraticabilite}
-              required={true}
+              checked={values.dfciPistePraticabilite ?? false}
             />
           </Row>
           <Row>
@@ -262,7 +256,6 @@ const DfciPiste = ({ readOnly }: { readOnly: boolean }) => {
                   : undefined
               }
               disabled={isDisabled}
-              required={false}
               setFieldValue={setFieldValue}
             />
           </Row>
@@ -271,8 +264,7 @@ const DfciPiste = ({ readOnly }: { readOnly: boolean }) => {
               name="dfciPisteOuverture"
               label="Ouverte au public"
               disabled={true}
-              checked={values.dfciPisteOuverture}
-              required={true}
+              checked={values.dfciPisteOuverture ?? false}
             />
           </Row>
           <Row>
@@ -280,8 +272,7 @@ const DfciPiste = ({ readOnly }: { readOnly: boolean }) => {
               name="dfciPisteRetournement"
               label="Retournement possible"
               disabled={true}
-              checked={values.dfciPisteRetournement}
-              required={true}
+              checked={values.dfciPisteRetournement ?? false}
             />
           </Row>
           <Row>
@@ -290,11 +281,11 @@ const DfciPiste = ({ readOnly }: { readOnly: boolean }) => {
               label="N° du tronçon"
               disabled={true}
               value={values.dfciPisteNumTroncon}
-              required={true}
+              required={false}
             />
           </Row>
           <Row>
-            <PositiveNumberInput
+            <TextInput
               name="dfciPisteNumObjectif"
               label="N° de l'objectif"
               disabled={true}
@@ -333,7 +324,6 @@ const DfciPiste = ({ readOnly }: { readOnly: boolean }) => {
                   : undefined
               }
               disabled={isDisabled}
-              required={false}
               setFieldValue={setFieldValue}
             />
           </Row>
@@ -350,7 +340,6 @@ const DfciPiste = ({ readOnly }: { readOnly: boolean }) => {
                   : undefined
               }
               disabled={true}
-              required={true}
             />
           </Row>
           <Row>
@@ -366,7 +355,6 @@ const DfciPiste = ({ readOnly }: { readOnly: boolean }) => {
                   : undefined
               }
               disabled={true}
-              required={true}
             />
           </Row>
           <Row>
@@ -394,20 +382,11 @@ const DfciPiste = ({ readOnly }: { readOnly: boolean }) => {
             />
           </Row>
           <Row>
-            <SelectForm
+            <TextInput
               name="dfciPisteProgramme"
-              listIdCodeLibelle={listTypeProgramme}
               label="Type de programmation"
-              defaultValue={
-                values.dfciPisteProgramme
-                  ? listTypeProgramme.find(
-                      (e) => e.id === values.dfciPisteProgramme,
-                    )
-                  : undefined
-              }
               disabled={isDisabled}
               required={false}
-              setFieldValue={setFieldValue}
             />
           </Row>
           <Row>
@@ -423,7 +402,6 @@ const DfciPiste = ({ readOnly }: { readOnly: boolean }) => {
                   : undefined
               }
               disabled={isDisabled}
-              required={false}
               setFieldValue={setFieldValue}
             />
           </Row>
@@ -439,7 +417,6 @@ const DfciPiste = ({ readOnly }: { readOnly: boolean }) => {
                     )
                   : undefined
               }
-              required={false}
               disabled={isDisabled}
               setFieldValue={setFieldValue}
             />
@@ -457,7 +434,6 @@ const DfciPiste = ({ readOnly }: { readOnly: boolean }) => {
                   : undefined
               }
               disabled={true}
-              required={false}
             />
           </Row>
           <Row>
