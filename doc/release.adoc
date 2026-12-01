@@ -1,5 +1,29 @@
 = Release Notes
 
+== 3.0.14
+
+* https://redmine.atolcd.com/issues/312728[#312728] : Rapports personnalisés - Historique d'un PEI : première ligne manquante
+* https://redmine.atolcd.com/issues/305254[#305254] : DFCI 1.1
+* https://redmine.atolcd.com/issues/313799[#313799] : Insertion en masse des visites : saturation du pool de connexions lors d'imports simultanés
+* https://redmine.atolcd.com/issues/313414[#313414] : Couche OSM : Vient de geoserver cochée à l'update
+* https://redmine.atolcd.com/issues/313418[#313418] : Documents PEI : enregistrement du courrier de visite ROI et suppression avec la visite
+* https://redmine.atolcd.com/issues/310275[#310275] : Erreur rapport personnalisé protégé
+* https://redmine.atolcd.com/issues/311367[#311367] : Calcul de disponibilité des PEI en erreur lors de l'insertion en masse des visites
+* https://redmine.atolcd.com/issues/307037[#307037] : Traçabilité des droits dans les groupes de fonctionnalités
+* https://redmine.atolcd.com/issues/311581[#311581] : Paramètres applicatifs : conserver l'ordre des colonnes des PEI après rechargement de la page
+* https://redmine.atolcd.com/issues/312673[#312673] : Calcul de disponibilité : Equipé HBE non pris en compte pour la disponibilité HBE
+* https://redmine.atolcd.com/issues/311886[#311886] : [SDIS 39] Impossibilité de créer ou modifier une aire arificielle
+* https://redmine.atolcd.com/issues/313793[#313793] : Synchronisation SIG vers REMOcRA : compatibilité avec une base SIG Oracle
+* https://redmine.atolcd.com/issues/313416[#313416] : Carte des tournées : Génération impossible avec des « / »
+* https://redmine.atolcd.com/issues/309188[#309188] : Ajout de la pression statique et la pression dynamique dans l'infobulle
+* https://redmine.atolcd.com/issues/309134[#309134] : [ADMINISTRATION] ORGANISMES - Ne sont plus dans l'ordre alphabétique par défaut
+* https://redmine.atolcd.com/issues/307898[#307898] : [ANOMALIES] LISTE DES ANOMALIES - Colonne Rend non conforme
+* https://redmine.atolcd.com/issues/313395[#313395] : Erreur à la connexion : utilisateur sans adresse mail dans Keycloak
+* https://redmine.atolcd.com/issues/292206[#292206] : [SDIS 56] Numérotation des PEI
+* https://redmine.atolcd.com/issues/292209[#292209] : [SDIS 56] Indisponibilité d'un PEI
+
+Pour plus d'informations, consultez les tickets REDMINE associés.
+
 == 3.0.13.1
 
 * https://redmine.atolcd.com/issues/310556[#310556] : Stabilisation de la gestion de connexions à la base SIG
