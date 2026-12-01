@@ -139,6 +139,7 @@ enum class Droit(@get:JvmName("literal") public val literal: String) : EnumType 
     ATLAS_C("ATLAS_C"),
     ATLAS_D("ATLAS_D"),
     GENERER_CANEVAS_ROP_A("GENERER_CANEVAS_ROP_A"),
+    OLDEB_PROPRIETAIRE_C("OLDEB_PROPRIETAIRE_C"),
     ;
     override fun getCatalog(): Catalog? = schema.catalog
     override fun getSchema(): Schema = Remocra.REMOCRA

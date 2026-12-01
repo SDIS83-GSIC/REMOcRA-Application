@@ -1124,7 +1124,7 @@ export default [
         element: (
           <Authorization
             Component={OldebProprietaireCreate}
-            droits={[TYPE_DROIT.OLDEB_C]}
+            droits={[TYPE_DROIT.OLDEB_PROPRIETAIRE_C]}
           />
         ),
       },

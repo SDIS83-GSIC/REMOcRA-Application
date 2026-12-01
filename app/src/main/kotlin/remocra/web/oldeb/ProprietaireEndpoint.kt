@@ -59,7 +59,7 @@ class ProprietaireEndpoint : AbstractEndpoint() {
 
     @POST
     @Path("/create")
-    @RequireDroits([Droit.OLDEB_C])
+    @RequireDroits([Droit.OLDEB_PROPRIETAIRE_C])
     fun post(element: OldebProprietaireForm): Response =
         createProprietaireUseCase.execute(securityContext.userInfo, element).wrap()
 
