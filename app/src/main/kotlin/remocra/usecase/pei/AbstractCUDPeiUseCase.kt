@@ -140,6 +140,8 @@ abstract class AbstractCUDPeiUseCase(typeOperation: TypeOperation) : AbstractCUD
     }
 
     override fun execute(userInfo: WrappedUserInfo, element: PeiData): PeiData {
+        element.peiDateChangementDispo = element.peiDateChangementDispo?.withZoneSameInstant(dateUtils.now().zone)
+
         if (typeOperation != TypeOperation.DELETE) {
             // Calcul de la zone spéciale
             element.peiZoneSpecialeId = computeZoneSpecialeUseCase.computeZoneSpeciale(element.peiGeometrie)
