@@ -109,6 +109,18 @@ const ParametreTaskForm = () => {
         );
       }
       case TYPE_TASK_PARAMETRE.STRING: {
+        if (key === "scriptPreInsertionGlobal") {
+          return (
+            <Row className="m-2">
+              <TextAreaInput
+                name={"taskParametres[" + key + "]"}
+                label={value.label}
+                required={value.required}
+                tooltipText={value.tooltipMessage}
+              />
+            </Row>
+          );
+        }
         return (
           <Row className="m-2">
             <TextInput

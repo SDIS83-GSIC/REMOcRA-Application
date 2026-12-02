@@ -136,6 +136,13 @@ const TaskType: Record<string, SqueletteTaskEntity> = {
         tooltipMessage:
           "Un nombre trop élevé peut entraîner des problèmes de mémoire, un nombre trop faible peut ralentir la synchronisation.",
       },
+      scriptPreInsertionGlobal: {
+        typeTaskParametre: TYPE_TASK_PARAMETRE.STRING,
+        required: false,
+        label: "Script de pré-insertion :",
+        tooltipMessage:
+          "Script SQL exécuté une seule fois au début du traitement, avant suppression/recréation des vues et tables de synchronisation.",
+      },
       listeTableASynchroniser: {
         typeTaskParametre: TYPE_TASK_PARAMETRE.LISTE_TABLE_SYNCHRO_SIG,
         required: true,

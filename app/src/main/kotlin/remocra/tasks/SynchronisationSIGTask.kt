@@ -69,6 +69,16 @@ constructor(
         /** Récupération des informations coté SIG : */
         logManager.info("Récupération des données à synchroniser")
         val startRecuperation = timeSource.markNow()
+        if (!parameters.scriptPreInsertionGlobal.isNullOrBlank()) {
+            logManager.info("Exécution du script pré-insertion global")
+            val listeRequetePreInsertion = parameters.scriptPreInsertionGlobal.split(";")
+            listeRequetePreInsertion.forEach { requete ->
+                if (requete.trim().isNotEmpty()) {
+                    logManager.info("[SCRIPT_PRE_INSERTION_GLOBAL] ${requete.trim()}")
+                    entrepotSigRepository.executeFromString(requete.trim())
+                }
+            }
+        }
         listeTableASynchroniser.sortedBy { it.typeSynchronisation.ordre }.forEach { tableASynchroniser ->
             val isStockageSimple = tableASynchroniser.typeSynchronisation == TypeSynchronisation.STOCKAGE_SIMPLE
             val startSynchroTable = timeSource.markNow()
@@ -351,6 +361,7 @@ constructor(
 class SynchronisationSIGTaskParameter(
     override val notification: NotificationMailData?,
     val listeTableASynchroniser: Set<TableASynchroniser>,
+    val scriptPreInsertionGlobal: String?,
     var batchInsert: Int?,
 ) : SchedulableTaskParameters(notification)
 
