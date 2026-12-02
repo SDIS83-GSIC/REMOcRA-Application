@@ -1,3 +1,4 @@
+import PARAMETRE_TASK_PLANIFICATION from "../enums/RadioParametreTaskPlanificationEnum.tsx";
 import { NotificationRawEntity } from "./NotificationRawEntity.tsx";
 
 export type TaskEntity = {
@@ -45,6 +46,8 @@ export enum TYPE_TASK_PARAMETRE {
 }
 
 export type ParametreTableSynchroSIG = {
+  id?: string | number;
+  ordreExecution?: number;
   tableSource: string;
   schemaSource: string;
   tableDestination?: string;

@@ -64,7 +64,7 @@ constructor(
         // La vérification des paramètres a déja été faite par checkParameters, pour éviter de spécifier !! a chaque appel, on duplique le dit paramètre
         val timeSource = TimeSource.Monotonic
         val startJob = timeSource.markNow()
-        val listeTableASynchroniser = parameters!!.listeTableASynchroniser
+        val listeTableASynchroniser = parameters!!.listeTableASynchroniser.sortedBy { it.ordreExecution }
         logManager.info("Exécution du job")
         /** Récupération des informations coté SIG : */
         logManager.info("Récupération des données à synchroniser")
@@ -79,7 +79,7 @@ constructor(
                 }
             }
         }
-        listeTableASynchroniser.sortedBy { it.typeSynchronisation.ordre }.forEach { tableASynchroniser ->
+        listeTableASynchroniser.forEach { tableASynchroniser ->
             val isStockageSimple = tableASynchroniser.typeSynchronisation == TypeSynchronisation.STOCKAGE_SIMPLE
             val startSynchroTable = timeSource.markNow()
             // [SIG] Récupération de la structure de la table
@@ -152,7 +152,7 @@ constructor(
         /** Traitement des informations reçues : */
         val startPostTraitement = timeSource.markNow()
         logManager.info("Traitement des données")
-        listeTableASynchroniser.sortedBy { it.typeSynchronisation.ordre }.forEach { tableASynchroniser ->
+        listeTableASynchroniser.forEach { tableASynchroniser ->
             val startPostTraitementTable = timeSource.markNow()
             logManager.info("Traitement de ${tableASynchroniser.tableDestination ?: tableASynchroniser.tableSource}")
             logManager.info("Type de synchronisation ${tableASynchroniser.typeSynchronisation}")
@@ -360,7 +360,7 @@ constructor(
 
 class SynchronisationSIGTaskParameter(
     override val notification: NotificationMailData?,
-    val listeTableASynchroniser: Set<TableASynchroniser>,
+    val listeTableASynchroniser: List<TableASynchroniser>,
     val scriptPreInsertionGlobal: String?,
     var batchInsert: Int?,
 ) : SchedulableTaskParameters(notification)
@@ -373,18 +373,19 @@ data class TableASynchroniser(
     val listeChampsAUpdate: List<String>?,
     val scriptPostRecuperation: String?,
     val scriptCreationVue: String?,
+    val ordreExecution: Int,
 )
 
-enum class TypeSynchronisation(val ordre: Int) {
-    MISE_A_JOUR_REMOCRA_COMMUNE(1),
-    MISE_A_JOUR_REMOCRA_VOIE(2),
-    STOCKAGE_SIMPLE(3),
-    MISE_A_JOUR_DFCI_CATEGORIE_PISTE(4),
-    MISE_A_JOUR_DFCI_MASSIF(5),
-    MISE_A_JOUR_DFCI_PRESTATAIRE(6),
-    MISE_A_JOUR_DFCI_OUVRAGE(7),
-    MISE_A_JOUR_REMOCRA_DFCI_PISTE(8),
-    MISE_A_JOUR_REMOCRA_DFCI_DEB(9),
-    MISE_A_JOUR_REMOCRA_DFCI_AIRE(10),
-    MISE_A_JOUR_REMOCRA_DFCI_PANNEAU(11),
+enum class TypeSynchronisation {
+    MISE_A_JOUR_REMOCRA_COMMUNE,
+    MISE_A_JOUR_REMOCRA_VOIE,
+    STOCKAGE_SIMPLE,
+    MISE_A_JOUR_DFCI_CATEGORIE_PISTE,
+    MISE_A_JOUR_DFCI_MASSIF,
+    MISE_A_JOUR_DFCI_PRESTATAIRE,
+    MISE_A_JOUR_DFCI_OUVRAGE,
+    MISE_A_JOUR_REMOCRA_DFCI_PISTE,
+    MISE_A_JOUR_REMOCRA_DFCI_DEB,
+    MISE_A_JOUR_REMOCRA_DFCI_AIRE,
+    MISE_A_JOUR_REMOCRA_DFCI_PANNEAU,
 }

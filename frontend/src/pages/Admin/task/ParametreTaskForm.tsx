@@ -1,3 +1,5 @@
+import { useSortable } from "@dnd-kit/sortable";
+import { CSS } from "@dnd-kit/utilities";
 import { useFormikContext } from "formik";
 import { ReactNode } from "react";
 import { Col, Row } from "react-bootstrap";
@@ -6,6 +8,7 @@ import AccordionCustom, {
 } from "../../../components/Accordion/Accordion.tsx";
 import AddRemoveComponent from "../../../components/AddRemoveComponent/AddRemoveComponent.tsx";
 import SeeMoreButton from "../../../components/Button/SeeMoreButton.tsx";
+import SortableAddRemoveComponent from "../../../components/DragNDrop/SortableAddRemoveComponent.tsx";
 import { useGet } from "../../../components/Fetch/useFetch.tsx";
 import {
   CheckBoxInput,
@@ -19,6 +22,7 @@ import {
 } from "../../../components/Form/Form.tsx";
 import SelectForm from "../../../components/Form/SelectForm.tsx";
 import SubmitFormButtons from "../../../components/Form/SubmitFormButtons.tsx";
+import { IconDragNDrop } from "../../../components/Icon/Icon.tsx";
 import {
   ParametreTableSynchroSIG,
   TaskEntity,
@@ -50,6 +54,37 @@ export const getInitialValues = (currentTask: TaskEntity) => ({
   specifiedTimeMinute: null,
 });
 
+const prepareTaskParametres = (
+  taskParametres: TaskEntity["taskParametres"],
+) => {
+  if (!taskParametres) {
+    return taskParametres;
+  }
+
+  const taskParametresPrepared = {
+    ...(taskParametres as unknown as Record<
+      string,
+      string | boolean | number | ParametreTableSynchroSIG[]
+    >),
+  };
+  const listeTableASynchroniser =
+    taskParametresPrepared.listeTableASynchroniser;
+
+  if (Array.isArray(listeTableASynchroniser)) {
+    taskParametresPrepared.listeTableASynchroniser =
+      listeTableASynchroniser.map((table, index) => {
+        const { id: _uiId, ...tableToSend } = table;
+
+        return {
+          ...tableToSend,
+          ordreExecution: index,
+        };
+      });
+  }
+
+  return taskParametresPrepared;
+};
+
 export const prepareVariables = (values: TaskEntity) => ({
   taskId: values.taskId,
   taskType: values.taskType,
@@ -59,7 +94,8 @@ export const prepareVariables = (values: TaskEntity) => ({
       ? getCronTab(values).trim()
       : null,
   taskExecManuelle: values.taskExecManuelle ?? false,
-  taskParametres: JSON.stringify(values.taskParametres) ?? null,
+  taskParametres:
+    JSON.stringify(prepareTaskParametres(values.taskParametres)) ?? null,
   taskNotification: JSON.stringify(values.taskNotification) ?? null,
 });
 
@@ -149,10 +185,14 @@ const ParametreTaskForm = () => {
         }
         return (
           <Row className="m-2">
-            <AddRemoveComponent
-              name="taskParametres[listeTableASynchroniser]"
+            <SortableAddRemoveComponent<ParametreTableSynchroSIG>
+              setData={(data) =>
+                setFieldValue("taskParametres[listeTableASynchroniser]", data)
+              }
               createComponentToRepeat={createIterableParametreSynchroSIG}
-              listeElements={values?.taskParametres["listeTableASynchroniser"]}
+              nomListe="taskParametres[listeTableASynchroniser]"
+              defaultElement={{}}
+              typeModule={null}
             />
           </Row>
         );
@@ -455,15 +495,59 @@ const NotificationSaisieLibre = ({ index }: { index: number }) => {
 
 function createIterableParametreSynchroSIG(
   index: number,
-  listeElements: any[],
+  listeElements: ParametreTableSynchroSIG[],
+  _typeModule: string | null,
 ) {
+  const id = listeElements[index]?.id ?? `sortable-${index}`;
+
   return (
-    <ParametreSynchroSIGIterableForm
+    <SortableParametreSynchroSIG
+      id={id}
       index={index}
       listeElements={listeElements}
     />
   );
 }
+
+const SortableParametreSynchroSIG = ({
+  id,
+  index,
+  listeElements,
+}: {
+  id: string | number;
+  index: number;
+  listeElements: ParametreTableSynchroSIG[];
+}) => {
+  const { setNodeRef, attributes, listeners, transform, transition } =
+    useSortable({ id });
+
+  const styles = {
+    transform: CSS.Transform.toString(transform),
+    transition,
+  };
+
+  return (
+    <div ref={setNodeRef} style={styles}>
+      <Row>
+        <Col
+          {...attributes}
+          {...listeners}
+          role="button"
+          className="pe-2"
+          xs="auto"
+        >
+          <IconDragNDrop />
+        </Col>
+        <Col>
+          <ParametreSynchroSIGIterableForm
+            index={index}
+            listeElements={listeElements}
+          />
+        </Col>
+      </Row>
+    </div>
+  );
+};
 
 export const TooltipScriptVue = ({
   type,
