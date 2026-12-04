@@ -375,7 +375,8 @@ class CalculDispoUseCase @Inject constructor(
                 } else {
                     false
                 }
-            CodeSdis.SDIS_61 -> pei.pression != null && pei.pression < 1
+            // TODO : solution temporaire en attente d'une évolution
+            CodeSdis.SDIS_61 -> { (pei.pression == null && pei.debit == null) || (pei.pression != null && pei.pression < 1) }
             CodeSdis.SDIS_62 -> false
             CodeSdis.SDIS_66 -> false
             CodeSdis.SDIS_71 -> false
@@ -669,15 +670,16 @@ class CalculDispoUseCase @Inject constructor(
                     false
                 }
             CodeSdis.SDIS_61 -> {
+                // TODO : solution temporaire en attente d'une évolution
+                if (pei.debit == null) {
+                    return pei.pression == null || isPressionDynamiqueNullOuInferieureA(pei, 1.0)
+                }
                 if (isPressionDynamiqueNullOuInferieureOuEgaleA(pei, 8.0)) {
                     if (isPressionRenseigneeEtDansIntervalle(pei, 1.0..8.0)) {
                         return isDebitRenseigneEtInferieurA(pei, 30)
                     }
                 }
-                if (pei.debit == null) {
-                    return isPressionDynamiqueNullOuInferieureA(pei, 1.0)
-                }
-                return false
+                false
             }
             CodeSdis.SDIS_62 -> {
                 if (isNatureConcerned62(pei)) {
