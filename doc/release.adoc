@@ -2,6 +2,7 @@
 
 == 3.0.14
 
+* https://redmine.atolcd.com/issues/312650[#312650] : Droits pour créer les propriétaires des oldeb
 * https://redmine.atolcd.com/issues/312728[#312728] : Rapports personnalisés - Historique d'un PEI : première ligne manquante
 * https://redmine.atolcd.com/issues/305254[#305254] : DFCI 1.1
 * https://redmine.atolcd.com/issues/313799[#313799] : Insertion en masse des visites : saturation du pool de connexions lors d'imports simultanés
