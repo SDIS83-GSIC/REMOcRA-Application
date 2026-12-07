@@ -8,6 +8,46 @@
 : "${POSTGRES_DB_PORT:?}"
 : "${CLIENT_SECRET_APACHE_HOP}"
 
+HOP_SIG_DBNAME="${APACHE_HOP_SIG_DBNAME:-${SIG_DBNAME:-}}"
+
+if [ -n "${SIG_DATABASE_VENDOR:-}" ]; then
+  case "${SIG_DATABASE_VENDOR,,}" in
+    oracle|postgres) ;;
+    *)
+      echo "SIG_DATABASE_VENDOR doit être 'oracle' ou 'postgres' (valeur reçue: '${SIG_DATABASE_VENDOR}')."
+      exit 1
+      ;;
+  esac
+
+  : "${SIG_HOSTNAME:?}"
+  : "${SIG_USERNAME:?}"
+  : "${SIG_PASSWORD:?}"
+  : "${SIG_PORT_NUMBER:?}"
+
+  if [ -n "${SIG_DRIVER_TYPE:-}" ]; then
+    case "${SIG_DRIVER_TYPE,,}" in
+      thin|oci) ;;
+      *)
+        echo "SIG_DRIVER_TYPE doit être 'thin' ou 'oci' (valeur reçue: '${SIG_DRIVER_TYPE}')."
+        exit 1
+        ;;
+    esac
+  fi
+
+  if [ "${SIG_DATABASE_VENDOR,,}" = "oracle" ] && [ -z "${APACHE_HOP_SIG_DBNAME:-}" ] && [ -n "${SIG_SERVICE_NAME:-}" ]; then
+    HOP_SIG_DBNAME="/${SIG_SERVICE_NAME}"
+  fi
+
+  : "${HOP_SIG_DBNAME:?}"
+fi
+
+if [ "${SIG_DATABASE_VENDOR,,}" = "oracle" ]; then
+  if ! find /opt/hop/lib/jdbc /opt/hop/plugins/databases/oracle /opt/hop/plugins/databases/oraclerdb -maxdepth 1 -type f -iname 'ojdbc*.jar' | grep -q .; then
+    echo "Driver JDBC Oracle introuvable (ojdbc*.jar) alors qu'il doit être embarqué dans l'image Apache Hop (ojdbc17 ${OJDBC_VERSION:-23.26.2.0.0})."
+    exit 1
+  fi
+fi
+
 # Utilise jq pour remplacer les variables avec échappement JSON automatique
 # Les caractères spéciaux (", &, /, etc.) sont gérés correctement
 jq \
@@ -18,7 +58,7 @@ jq \
   --arg db_port "$POSTGRES_DB_PORT" \
   --arg sig_hostname "${SIG_HOSTNAME}" \
   --arg sig_vendor "${SIG_DATABASE_VENDOR}" \
-  --arg sig_dbname "${SIG_DBNAME}" \
+  --arg sig_dbname "${HOP_SIG_DBNAME}" \
   --arg sig_username "${SIG_USERNAME}" \
   --arg sig_password "${SIG_PASSWORD}" \
   --arg sig_port "${SIG_PORT_NUMBER}" \

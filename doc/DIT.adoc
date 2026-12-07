@@ -91,6 +91,10 @@ APACHE_HOP_URL=http://localhost:8060/hop
 APACHE_HOP_USERNAME=admin
 APACHE_HOP_PASSWORD=xxxxxxxxxxxxxxxxx
 CLIENT_SECRET_APACHE_HOP=xxxxxxxxxxxxxxxxx
+# Réservé à Apache Hop (n'impacte pas l'application REMOcRA)
+# IMPORTANT (PostgreSQL) : ne pas renseigner cette variable.
+# Oracle uniquement : si nécessaire, renseigner APACHE_HOP_SIG_DBNAME au format /service_name (ex: /oracle-test), sinon ne pas renseigner cette variable.
+APACHE_HOP_SIG_DBNAME=
 
 # Geoserver
 GEOSERVER_URL=http://localhost:8090/geoserver
@@ -132,7 +136,7 @@ GEOSERVER_PASSWORD=xxxxxxxxxxxxxxxxx
 | SIG_DBNAME | Nom de la base de données SIG |
 | SIG_USERNAME | Nom de l’utilisateur de la base de données SIG |
 | SIG_PASSWORD | Mot de passe de l'utilisateur de la base de données SIG |
-| SIG_DRIVER_TYPE | Type de driver pour se connecter à la base de données SIG (uniquement pour oracle) |
+| SIG_DRIVER_TYPE | Type de driver pour se connecter à la base de données SIG (uniquement pour oracle, valeurs autorisées : `thin` ou `oci`) |
 | SIG_SERVICE_NAME | Service name de la base de données SIG (uniquement pour oracle) |
 | SIG_KEEPALIVE_TIME | Intervalle HikariCP optionnel entre les vérifications des connexions inactives, en millisecondes | 300000
 | SIG_MAX_LIFETIME | Durée de vie maximale optionnelle d'une connexion dans le pool HikariCP, en millisecondes | 900000
@@ -147,11 +151,12 @@ GEOSERVER_PASSWORD=xxxxxxxxxxxxxxxxx
 | BASE_URI | L’adresse https permettant à accéder à l’interface keycloak |
 | CLIENT_SECRET_APACHE_HOP | Client secret du client apache hop (obligatoire) |
 
-.4+| *Apache Hop*
+.5+| *Apache Hop*
 | APACHE_HOP_ENABLE | Activation d'Apache Hop dans l'application | `false`
 | APACHE_HOP_URL | URL d'Apache Hop (facultatif si APACHE_HOP_ENABLE est à `false`) |
 | APACHE_HOP_USERNAME | Login pour la connexion à Apache HOP (facultatif si APACHE_HOP_ENABLE est à `false`) |
 | APACHE_HOP_PASSWORD | Mot de passe pour la connexion à Apache HOP (facultatif si APACHE_HOP_ENABLE est à `false`) |
+| APACHE_HOP_SIG_DBNAME | Variable dédiée au conteneur Apache Hop uniquement (elle ne modifie pas la configuration SIG de l'application REMOcRA). En PostgreSQL (`SIG_DATABASE_VENDOR=postgres`), cette variable ne doit pas être renseignée. Si elle est renseignée, elle remplace `SIG_DBNAME` pour Hop. Si elle n'est pas renseignée, Hop reprend `SIG_DBNAME`. En Oracle, si cette variable n'est pas renseignée mais `SIG_SERVICE_NAME` est renseigné, Hop construit automatiquement `/SIG_SERVICE_NAME`. |
 
 .4+| *Glowroot*
 | GLOWROOT_ENABLED | Activation de glowroot pour REMOcRA |
@@ -182,6 +187,13 @@ GEOSERVER_PASSWORD=xxxxxxxxxxxxxxxxx
 .1+| *Autre*
 | DOCKER_REMOCRA_VERSION | Numéro de version de REMOcRA à installer |
 |===
+
+WARNING: Règle pratique pour `APACHE_HOP_SIG_DBNAME` :
+
+* `SIG_DATABASE_VENDOR=postgres` : surtout ne pas renseigner `APACHE_HOP_SIG_DBNAME`, pour que Hop utilise `SIG_DBNAME`.
+* `SIG_DATABASE_VENDOR=oracle` : ne pas renseigner `APACHE_HOP_SIG_DBNAME` dans la majorité des cas.
+  Hop utilisera `SIG_DBNAME` ou construira `/SIG_SERVICE_NAME` si `SIG_SERVICE_NAME` est renseigné.
+* Renseigner `APACHE_HOP_SIG_DBNAME` uniquement si vous devez forcer la valeur utilisée par Hop, avec le format `/service_name` (ex: `/oracle-test`), sans `host:port`.
 
 === Modification de la bannière keycloak pour le logo du SDIS
 

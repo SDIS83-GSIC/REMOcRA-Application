@@ -6,7 +6,21 @@ USER root
 # Installe jq pour le script d'entrypoint
 ## TODO: cibler plus précisément les répertoires dans lesquels HOP va écrire
 RUN apk add --no-cache jq=1.8.2-r0 && \
-    find /opt/hop -type d -exec chmod a=rwxt {} +
+    find /opt/hop -type d -exec chmod a=rwxt {} + && \
+    mkdir -p /opt/hop/lib/jdbc
+
+# Même version que REMOcRA
+ARG OJDBC_VERSION=23.26.2.0.0
+ARG OJDBC_ARTIFACT=ojdbc17
+ARG OJDBC_JAR=ojdbc17-23.26.2.0.0.jar
+ADD --checksum=sha256:96010f27fce64c285f9d1aab8f96357b8e00c49c9ad041ecf140c9d7d27eb3fb \
+    "https://repo1.maven.org/maven2/com/oracle/database/jdbc/${OJDBC_ARTIFACT}/${OJDBC_VERSION}/${OJDBC_JAR}" \
+    /opt/hop/plugins/databases/oracle/
+RUN mkdir -p /opt/hop/plugins/databases/oraclerdb /opt/hop/lib/jdbc && \
+    cp -f "/opt/hop/plugins/databases/oracle/${OJDBC_JAR}" "/opt/hop/plugins/databases/oraclerdb/${OJDBC_JAR}" && \
+    cp -f "/opt/hop/plugins/databases/oracle/${OJDBC_JAR}" "/opt/hop/lib/jdbc/${OJDBC_JAR}" && \
+    chown hop:hop "/opt/hop/plugins/databases/oracle/${OJDBC_JAR}" "/opt/hop/plugins/databases/oraclerdb/${OJDBC_JAR}" "/opt/hop/lib/jdbc/${OJDBC_JAR}" && \
+    chmod 0644 "/opt/hop/plugins/databases/oracle/${OJDBC_JAR}" "/opt/hop/plugins/databases/oraclerdb/${OJDBC_JAR}" "/opt/hop/lib/jdbc/${OJDBC_JAR}"
 
 # Copier le fichier variables.json template
 COPY variables.json /opt/hop/variables.json

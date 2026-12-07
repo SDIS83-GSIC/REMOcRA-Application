@@ -1,5 +1,4 @@
 {
-  "virtualPath": "",
   "rdbms": {
     "ORACLE": {
       "databaseName": "${SIG_DBNAME}",

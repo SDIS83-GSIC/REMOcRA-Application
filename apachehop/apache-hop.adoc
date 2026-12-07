@@ -49,9 +49,25 @@ Pour automatiser la configuration de la base de données, nous mettons en place 
 
 Cette approche garantit qu'une connexion fonctionnelle vers la base de données est disponible dès le démarrage, permettant l'exécution immédiate des jobs.
 
+Pour la base SIG, Apache Hop peut utiliser une variable dédiée `APACHE_HOP_SIG_DBNAME`.
+Cette variable est lue uniquement par le conteneur Apache Hop (elle n'impacte pas la configuration SIG de l'application REMOcRA).
+
+Comportement :
+
+* `APACHE_HOP_SIG_DBNAME` renseignée : Hop utilise cette valeur.
+* `APACHE_HOP_SIG_DBNAME` vide : Hop utilise `SIG_DBNAME`.
+* Cas Oracle : si `APACHE_HOP_SIG_DBNAME` est vide et `SIG_SERVICE_NAME` est renseigné, Hop construit automatiquement `/SIG_SERVICE_NAME`.
+
+Exemples :
+
+* PostgreSQL : laisser `APACHE_HOP_SIG_DBNAME` vide (Hop utilise `SIG_DBNAME`).
+* Oracle : laisser `APACHE_HOP_SIG_DBNAME` vide dans la majorité des cas.
+  Renseigner `APACHE_HOP_SIG_DBNAME` seulement si vous devez forcer la valeur utilisée par Hop, avec le format `/service_name` (ex: `/oracle-test`), sans `host:port`.
+
+Si `SIG_DRIVER_TYPE` est renseigné, seules les valeurs `thin` et `oci` sont acceptées.
+
 == Utilisation
 
 Chaque traitement devrait insérer un élément `task` dans la base de données. Des `log_line` seront aussi insérées afin de suivre l'état de la task lancée.
 
 Les résultats d'exécution seront directement disponibles dans l'application REMOcRA. Cela permettra à l'utilisateur de suivre si les jobs se sont bien passés et dans le cas contraire comprendre la cause.
-
