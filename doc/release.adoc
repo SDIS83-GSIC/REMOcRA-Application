@@ -2,6 +2,7 @@
 
 == 3.0.14
 
+* https://redmine.atolcd.com/issues/312873[#312873] : [SDIS 61] Calcul de disponibilité - Disponibilité incorrecte
 * https://redmine.atolcd.com/issues/312650[#312650] : Droits pour créer les propriétaires des oldeb
 * https://redmine.atolcd.com/issues/312728[#312728] : Rapports personnalisés - Historique d'un PEI : première ligne manquante
 * https://redmine.atolcd.com/issues/305254[#305254] : DFCI 1.1
