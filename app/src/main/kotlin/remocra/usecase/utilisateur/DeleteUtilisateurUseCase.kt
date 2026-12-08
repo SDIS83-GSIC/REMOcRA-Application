@@ -65,6 +65,8 @@ constructor(
                 throw RemocraResponseException(ErrorType.UTILISATEUR_SUPPRESSION_KEYCLOAK)
             }
 
+            utilisateurRepository.removeUtilisateurFromJobs(element.utilisateurId)
+
             when (utilisateurRepository.deleteUtilisateur(element.utilisateurId)) {
                 1 -> Result.Success()
                 0 -> throw NoDataFoundException("L'utilisateur n'existe pas")

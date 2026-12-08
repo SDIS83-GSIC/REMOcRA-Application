@@ -17,6 +17,7 @@ import remocra.db.jooq.remocra.enums.TypeTask
 import remocra.db.jooq.remocra.tables.pojos.Utilisateur
 import remocra.db.jooq.remocra.tables.pojos.ZoneIntegration
 import remocra.db.jooq.remocra.tables.references.GROUPE_FONCTIONNALITES
+import remocra.db.jooq.remocra.tables.references.JOB
 import remocra.db.jooq.remocra.tables.references.L_PROFIL_UTILISATEUR_ORGANISME_GROUPE_FONCTIONNALITES
 import remocra.db.jooq.remocra.tables.references.ORGANISME
 import remocra.db.jooq.remocra.tables.references.PEI
@@ -444,6 +445,12 @@ class UtilisateurRepository @Inject constructor(
     fun deleteUtilisateur(utilisateurId: UUID): Int =
         dsl.deleteFrom(UTILISATEUR)
             .where(UTILISATEUR.ID.eq(utilisateurId))
+            .execute()
+
+    fun removeUtilisateurFromJobs(utilisateurId: UUID) =
+        dsl.update(JOB)
+            .setNull(JOB.UTILISATEUR_ID)
+            .where(JOB.UTILISATEUR_ID.eq(utilisateurId))
             .execute()
 
     /**
