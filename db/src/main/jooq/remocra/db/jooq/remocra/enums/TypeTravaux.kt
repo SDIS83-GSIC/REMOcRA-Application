@@ -20,9 +20,9 @@ import javax.annotation.processing.Generated
 )
 @Suppress("warnings")
 enum class TypeTravaux(@get:JvmName("literal") public val literal: String) : EnumType {
-    CREER("CREER"),
+    CREATION("CREATION"),
     CONFORMITE("CONFORMITE"),
-    ENTRETENIR("ENTRETENIR"),
+    MCO("MCO"),
     ;
     override fun getCatalog(): Catalog? = schema.catalog
     override fun getSchema(): Schema = Remocra.REMOCRA

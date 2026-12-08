@@ -29,10 +29,9 @@ constructor(
      */
     fun createMultipleVisite(userInfo: WrappedUserInfo, visiteTourneeInput: VisiteTourneeInput): Map<UUID, AbstractUseCase.Result> = transactionManager.transactionResult {
         try {
-            // on désactive les triggers pour éviter le lancer les évènements pour chaque insert,
-            // et notament de la vue v_pei_visite_date
-            // on les lancera à la fin
-            visiteRepository.disableTriggerOnInsertVisite()
+            // On désactive le refresh trigger de v_pei_visite_date uniquement pour cette transaction
+            // pour éviter un refresh à chaque insert ; un refresh global est lancé en fin de batch.
+            visiteRepository.skipVisiteRefreshForCurrentTransaction()
 
             val listResult: MutableMap<UUID, AbstractUseCase.Result> = mutableMapOf()
             visiteTourneeInput.listeSimplifiedVisite?.forEach { visite ->
@@ -60,7 +59,6 @@ constructor(
             }
             return@transactionResult listResult
         } finally {
-            visiteRepository.enableTriggerOnInsertVisite()
             materializedViewRepository.refreshViewVisites()
         }
     }

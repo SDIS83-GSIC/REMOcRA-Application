@@ -28,7 +28,6 @@ import org.locationtech.jts.geom.Geometry
 import remocra.db.jooq.bindings.GeometryBinding
 import remocra.db.jooq.remocra.Remocra
 import remocra.db.jooq.remocra.enums.TypeDebroussaillement
-import remocra.db.jooq.remocra.enums.TypeProgramme
 import remocra.db.jooq.remocra.enums.TypeTravaux
 import remocra.db.jooq.remocra.keys.DFCI_DEB_DFCI_DEB_CODE_KEY
 import remocra.db.jooq.remocra.keys.DFCI_DEB_PKEY
@@ -139,7 +138,7 @@ open class DfciDeb(
     /**
      * The column <code>remocra.dfci_deb.dfci_deb_programme</code>.
      */
-    val PROGRAMME: TableField<Record, TypeProgramme?> = createField(DSL.name("dfci_deb_programme"), SQLDataType.VARCHAR.asEnumDataType(TypeProgramme::class.java), this, "")
+    val PROGRAMME: TableField<Record, String?> = createField(DSL.name("dfci_deb_programme"), SQLDataType.CLOB, this, "")
 
     /**
      * The column <code>remocra.dfci_deb.dfci_deb_travaux</code>.

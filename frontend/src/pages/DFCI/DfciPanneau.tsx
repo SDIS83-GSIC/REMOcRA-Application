@@ -21,7 +21,7 @@ import {
 } from "../../Entities/DfciPanneauEntity.tsx";
 import TYPE_DROIT from "../../enums/DroitEnum.tsx";
 import url from "../../module/fetch.tsx";
-import { requiredBoolean, requiredDate } from "../../module/validators.tsx";
+import { date, requiredBoolean } from "../../module/validators.tsx";
 import { formatForDateInput } from "../../utils/formatDateUtils.tsx";
 import { IdCodeLibelleType } from "../../utils/typeUtils.tsx";
 
@@ -46,14 +46,14 @@ export const getInitialValuesPanneau = (data: DfciPanneauEntity) => ({
 
 export const prepareVariablesPanneau = (values: DfciPanneauEntity) => ({
   dfciPanneauId: values.dfciPanneauId,
-  dfciPanneauType: values.dfciPanneauType,
+  dfciPanneauType: values.dfciPanneauType ?? null,
   dfciPanneauEtat: values.dfciPanneauEtat,
-  dfciPanneauBzero: values.dfciPanneauBzero,
+  dfciPanneauBzero: values.dfciPanneauBzero ?? null,
   dfciPanneauDateGps: values.dfciPanneauDateGps
     ? new Date(values.dfciPanneauDateGps).toISOString()
     : null,
-  dfciPanneauPosition: values.dfciPanneauPosition,
-  dfciPanneauEquipement: values.dfciPanneauEquipement,
+  dfciPanneauPosition: values.dfciPanneauPosition ?? null,
+  dfciPanneauEquipement: values.dfciPanneauEquipement ?? null,
   dfciPanneauDfciPisteId: values.dfciPanneauDfciPisteId,
   dfciPanneauNumPiste: values.dfciPanneauNumPiste,
   dfciPanneauLibellePiste: values.dfciPanneauLibellePiste,
@@ -66,10 +66,10 @@ export const prepareVariablesPanneau = (values: DfciPanneauEntity) => ({
 export const validationSchemaPanneau = object({
   dfciPanneauType: string(),
   dfciPanneauEtat: requiredBoolean,
-  dfciPanneauBzero: string(),
-  dfciPanneauDateGps: requiredDate,
-  dfciPanneauPosition: string(),
-  dfciPanneauEquipement: string(),
+  dfciPanneauBzero: string().nullable(),
+  dfciPanneauDateGps: date,
+  dfciPanneauPosition: string().nullable(),
+  dfciPanneauEquipement: string().nullable(),
   dfciPanneauDfciPisteId: string(),
   dfciPanneauNumPiste: requiredBoolean,
   dfciPanneauLibellePiste: requiredBoolean,
@@ -107,7 +107,6 @@ const DfciPanneau = ({ readOnly }: { readOnly: boolean }) => {
                   : undefined
               }
               disabled={isDisabled}
-              required={true}
               setFieldValue={setFieldValue}
             />
           </Row>
@@ -116,8 +115,7 @@ const DfciPanneau = ({ readOnly }: { readOnly: boolean }) => {
               name="dfciPanneauEtat"
               label="En bon état"
               disabled={isDisabled}
-              checked={values.dfciPanneauEtat}
-              required={true}
+              checked={values.dfciPanneauEtat ?? false}
             />
           </Row>
           <Row>
@@ -131,7 +129,6 @@ const DfciPanneau = ({ readOnly }: { readOnly: boolean }) => {
                   : undefined
               }
               disabled={isDisabled}
-              required={true}
               setFieldValue={setFieldValue}
             />
           </Row>
@@ -141,7 +138,7 @@ const DfciPanneau = ({ readOnly }: { readOnly: boolean }) => {
               label="Date GPS"
               readOnly={true}
               value={values.dfciPanneauDateGps}
-              required={true}
+              required={false}
             />
           </Row>
           <Row>
@@ -157,7 +154,6 @@ const DfciPanneau = ({ readOnly }: { readOnly: boolean }) => {
                   : undefined
               }
               disabled={isDisabled}
-              required={true}
               setFieldValue={setFieldValue}
             />
           </Row>
@@ -174,7 +170,6 @@ const DfciPanneau = ({ readOnly }: { readOnly: boolean }) => {
                   : undefined
               }
               disabled={isDisabled}
-              required={true}
               setFieldValue={setFieldValue}
             />
           </Row>
@@ -199,8 +194,7 @@ const DfciPanneau = ({ readOnly }: { readOnly: boolean }) => {
               name="dfciPanneauNumPiste"
               label="Présence du n° de piste"
               disabled={isDisabled}
-              checked={values.dfciPanneauNumPiste}
-              required={true}
+              checked={values.dfciPanneauNumPiste ?? false}
             />
           </Row>
           <Row>
@@ -208,8 +202,7 @@ const DfciPanneau = ({ readOnly }: { readOnly: boolean }) => {
               name="dfciPanneauLibellePiste"
               label="Présence du libellé de piste"
               disabled={isDisabled}
-              checked={values.dfciPanneauLibellePiste}
-              required={true}
+              checked={values.dfciPanneauLibellePiste ?? false}
             />
           </Row>
           <Row>

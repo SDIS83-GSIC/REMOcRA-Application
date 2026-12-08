@@ -25,7 +25,6 @@ import org.locationtech.jts.geom.Geometry
 import remocra.db.jooq.bindings.GeometryBinding
 import remocra.db.jooq.entrepotsig.Entrepotsig
 import remocra.db.jooq.remocra.enums.TypeDebroussaillement
-import remocra.db.jooq.remocra.enums.TypeProgramme
 import remocra.db.jooq.remocra.enums.TypeTravaux
 import java.util.UUID
 import javax.annotation.processing.Generated
@@ -158,7 +157,7 @@ open class VDfciDebSig(
      * The column
      * <code>entrepotsig.v_dfci_deb_sig.v_dfci_deb_sig_programme</code>.
      */
-    val PROGRAMME: TableField<Record, TypeProgramme?> = createField(DSL.name("v_dfci_deb_sig_programme"), SQLDataType.VARCHAR.asEnumDataType(TypeProgramme::class.java), this, "")
+    val PROGRAMME: TableField<Record, String?> = createField(DSL.name("v_dfci_deb_sig_programme"), SQLDataType.CLOB, this, "")
 
     /**
      * The column

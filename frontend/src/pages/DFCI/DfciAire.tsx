@@ -4,7 +4,6 @@ import { object, string } from "yup";
 import { useAppContext } from "../../components/App/AppProvider.tsx";
 import { useGet } from "../../components/Fetch/useFetch.tsx";
 import {
-  CheckBoxInput,
   DateInput,
   FormContainer,
   NumberInput,
@@ -16,20 +15,17 @@ import { hasDroit } from "../../droits.tsx";
 import {
   DfciAireEntity,
   listTypeAire,
+  listTypeAmenagement,
 } from "../../Entities/DfciAireEntity.tsx";
 import TYPE_DROIT from "../../enums/DroitEnum.tsx";
 import url from "../../module/fetch.tsx";
-import {
-  requiredBoolean,
-  requiredDate,
-  requiredString,
-} from "../../module/validators.tsx";
+import { date, requiredString } from "../../module/validators.tsx";
 import { formatForDateInput } from "../../utils/formatDateUtils.tsx";
 import { IdCodeLibelleType } from "../../utils/typeUtils.tsx";
 
 export const getInitialValuesDfciAire = (data: DfciAireEntity) => ({
   dfciAireId: data?.dfciAireId,
-  dfciAireAmenagement: data?.dfciAireAmenagement ?? false,
+  dfciAireAmenagement: data?.dfciAireAmenagement,
   dfciAireDateGps: formatForDateInput(data?.dfciAireDateGps ?? new Date()),
   dfciAireGrandeDimension: data?.dfciAireGrandeDimension,
   dfciAirePetiteDimension: data?.dfciAirePetiteDimension,
@@ -43,7 +39,7 @@ export const getInitialValuesDfciAire = (data: DfciAireEntity) => ({
 
 export const prepareVariablesDfciAire = (values: DfciAireEntity) => ({
   dfciAireId: values.dfciAireId,
-  dfciAireAmenagement: values.dfciAireAmenagement,
+  dfciAireAmenagement: values.dfciAireAmenagement ?? null,
   dfciAireDateGps: values.dfciAireDateGps
     ? new Date(values.dfciAireDateGps).toISOString()
     : null,
@@ -58,8 +54,8 @@ export const prepareVariablesDfciAire = (values: DfciAireEntity) => ({
 });
 
 export const validationSchemaDfciAire = object({
-  dfciAireAmenagement: requiredBoolean,
-  dfciAireDateGps: requiredDate,
+  dfciAireAmenagement: string().nullable(),
+  dfciAireDateGps: date,
   dfciAireType: requiredString,
   dfciAireDfciPisteId: string().nullable(),
 });
@@ -85,12 +81,15 @@ const DfciAire = ({ readOnly }: { readOnly: boolean }) => {
             </p>
           )}
           <Row>
-            <CheckBoxInput
+            <SelectForm
               name="dfciAireAmenagement"
+              listIdCodeLibelle={listTypeAmenagement}
               label="Aménagement"
+              defaultValue={listTypeAmenagement?.find(
+                (e) => e.code === values.dfciAireAmenagement,
+              )}
               disabled={isDisabled}
-              checked={values.dfciAireAmenagement}
-              required={true}
+              setFieldValue={setFieldValue}
             />
           </Row>
           <Row>
@@ -99,7 +98,7 @@ const DfciAire = ({ readOnly }: { readOnly: boolean }) => {
               label="Date GPS"
               readOnly={true}
               value={values.dfciAireDateGps}
-              required={true}
+              required={false}
             />
           </Row>
           <Row>

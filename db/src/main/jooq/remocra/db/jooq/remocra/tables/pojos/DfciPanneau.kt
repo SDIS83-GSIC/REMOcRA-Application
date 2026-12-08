@@ -25,15 +25,15 @@ import javax.annotation.processing.Generated
 @Suppress("warnings")
 data class DfciPanneau(
     val dfciPanneauId: UUID,
-    val dfciPanneauType: TypePanneau,
-    val dfciPanneauEtat: Boolean,
-    val dfciPanneauBzero: TypeBzero,
-    val dfciPanneauDateGps: ZonedDateTime,
-    val dfciPanneauPosition: TypePosition,
-    val dfciPanneauEquipement: TypeEquipement,
+    val dfciPanneauType: TypePanneau?,
+    val dfciPanneauEtat: Boolean?,
+    val dfciPanneauBzero: TypeBzero?,
+    val dfciPanneauDateGps: ZonedDateTime?,
+    val dfciPanneauPosition: TypePosition?,
+    val dfciPanneauEquipement: TypeEquipement?,
     val dfciPanneauDfciPisteId: UUID,
-    val dfciPanneauNumPiste: Boolean,
-    val dfciPanneauLibellePiste: Boolean,
+    val dfciPanneauNumPiste: Boolean?,
+    val dfciPanneauLibellePiste: Boolean?,
     val dfciPanneauRemarque: String?,
     val dfciPanneauGeometrie: Geometry,
     val dfciPanneauCode: String,
@@ -54,31 +54,63 @@ data class DfciPanneau(
         if (this.dfciPanneauId != o.dfciPanneauId) {
             return false
         }
-        if (this.dfciPanneauType != o.dfciPanneauType) {
+        if (this.dfciPanneauType == null) {
+            if (o.dfciPanneauType != null) {
+                return false
+            }
+        } else if (this.dfciPanneauType != o.dfciPanneauType) {
             return false
         }
-        if (this.dfciPanneauEtat != o.dfciPanneauEtat) {
+        if (this.dfciPanneauEtat == null) {
+            if (o.dfciPanneauEtat != null) {
+                return false
+            }
+        } else if (this.dfciPanneauEtat != o.dfciPanneauEtat) {
             return false
         }
-        if (this.dfciPanneauBzero != o.dfciPanneauBzero) {
+        if (this.dfciPanneauBzero == null) {
+            if (o.dfciPanneauBzero != null) {
+                return false
+            }
+        } else if (this.dfciPanneauBzero != o.dfciPanneauBzero) {
             return false
         }
-        if (this.dfciPanneauDateGps != o.dfciPanneauDateGps) {
+        if (this.dfciPanneauDateGps == null) {
+            if (o.dfciPanneauDateGps != null) {
+                return false
+            }
+        } else if (this.dfciPanneauDateGps != o.dfciPanneauDateGps) {
             return false
         }
-        if (this.dfciPanneauPosition != o.dfciPanneauPosition) {
+        if (this.dfciPanneauPosition == null) {
+            if (o.dfciPanneauPosition != null) {
+                return false
+            }
+        } else if (this.dfciPanneauPosition != o.dfciPanneauPosition) {
             return false
         }
-        if (this.dfciPanneauEquipement != o.dfciPanneauEquipement) {
+        if (this.dfciPanneauEquipement == null) {
+            if (o.dfciPanneauEquipement != null) {
+                return false
+            }
+        } else if (this.dfciPanneauEquipement != o.dfciPanneauEquipement) {
             return false
         }
         if (this.dfciPanneauDfciPisteId != o.dfciPanneauDfciPisteId) {
             return false
         }
-        if (this.dfciPanneauNumPiste != o.dfciPanneauNumPiste) {
+        if (this.dfciPanneauNumPiste == null) {
+            if (o.dfciPanneauNumPiste != null) {
+                return false
+            }
+        } else if (this.dfciPanneauNumPiste != o.dfciPanneauNumPiste) {
             return false
         }
-        if (this.dfciPanneauLibellePiste != o.dfciPanneauLibellePiste) {
+        if (this.dfciPanneauLibellePiste == null) {
+            if (o.dfciPanneauLibellePiste != null) {
+                return false
+            }
+        } else if (this.dfciPanneauLibellePiste != o.dfciPanneauLibellePiste) {
             return false
         }
         if (this.dfciPanneauRemarque == null) {
@@ -104,15 +136,15 @@ data class DfciPanneau(
         val prime = 31
         var result = 1
         result = prime * result + this.dfciPanneauId.hashCode()
-        result = prime * result + this.dfciPanneauType.hashCode()
-        result = prime * result + this.dfciPanneauEtat.hashCode()
-        result = prime * result + this.dfciPanneauBzero.hashCode()
-        result = prime * result + this.dfciPanneauDateGps.hashCode()
-        result = prime * result + this.dfciPanneauPosition.hashCode()
-        result = prime * result + this.dfciPanneauEquipement.hashCode()
+        result = prime * result + (if (this.dfciPanneauType == null) 0 else this.dfciPanneauType.hashCode())
+        result = prime * result + (if (this.dfciPanneauEtat == null) 0 else this.dfciPanneauEtat.hashCode())
+        result = prime * result + (if (this.dfciPanneauBzero == null) 0 else this.dfciPanneauBzero.hashCode())
+        result = prime * result + (if (this.dfciPanneauDateGps == null) 0 else this.dfciPanneauDateGps.hashCode())
+        result = prime * result + (if (this.dfciPanneauPosition == null) 0 else this.dfciPanneauPosition.hashCode())
+        result = prime * result + (if (this.dfciPanneauEquipement == null) 0 else this.dfciPanneauEquipement.hashCode())
         result = prime * result + this.dfciPanneauDfciPisteId.hashCode()
-        result = prime * result + this.dfciPanneauNumPiste.hashCode()
-        result = prime * result + this.dfciPanneauLibellePiste.hashCode()
+        result = prime * result + (if (this.dfciPanneauNumPiste == null) 0 else this.dfciPanneauNumPiste.hashCode())
+        result = prime * result + (if (this.dfciPanneauLibellePiste == null) 0 else this.dfciPanneauLibellePiste.hashCode())
         result = prime * result + (if (this.dfciPanneauRemarque == null) 0 else this.dfciPanneauRemarque.hashCode())
         result = prime * result + this.dfciPanneauGeometrie.hashCode()
         result = prime * result + this.dfciPanneauCode.hashCode()

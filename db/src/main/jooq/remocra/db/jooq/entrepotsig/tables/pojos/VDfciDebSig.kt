@@ -5,7 +5,6 @@ package remocra.db.jooq.entrepotsig.tables.pojos
 
 import org.locationtech.jts.geom.Geometry
 import remocra.db.jooq.remocra.enums.TypeDebroussaillement
-import remocra.db.jooq.remocra.enums.TypeProgramme
 import remocra.db.jooq.remocra.enums.TypeTravaux
 import java.io.Serializable
 import java.util.UUID
@@ -32,7 +31,7 @@ data class VDfciDebSig(
     val vDfciDebSigSurface: Double?,
     val vDfciDebSigGeometrie: Geometry?,
     val vDfciDebSigType: TypeDebroussaillement?,
-    val vDfciDebSigProgramme: TypeProgramme?,
+    val vDfciDebSigProgramme: String?,
     val vDfciDebSigTravaux: TypeTravaux?,
     val vDfciDebSigRemarque: String?,
     val vDfciDebSigCode: String?,

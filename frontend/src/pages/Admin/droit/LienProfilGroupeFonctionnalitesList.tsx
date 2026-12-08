@@ -173,13 +173,12 @@ const LienProfilInner = ({ typeDroitList }: { typeDroitList: any[] }) => {
                                                   0,
                                                   value.lastIndexOf("_"),
                                                 );
+                                                const droitsActuels =
+                                                  values[idxPD]
+                                                    .groupeFonctionnalitesDroits;
                                                 if (
                                                   event.currentTarget.checked
                                                 ) {
-                                                  const droitsActuels =
-                                                    values[idxPD]
-                                                      .groupeFonctionnalitesDroits;
-
                                                   if (
                                                     ((value === "ATLAS_C" &&
                                                       droitsActuels.includes(
@@ -269,6 +268,22 @@ const LienProfilInner = ({ typeDroitList }: { typeDroitList: any[] }) => {
                                                       "ADMIN_UTILISATEURS_ORGA_A",
                                                     );
                                                   }
+                                                  if (
+                                                    value ===
+                                                    "OLDEB_PROPRIETAIRE_C"
+                                                  ) {
+                                                    arrayVal.push("OLDEB_C");
+                                                    arrayVal.push("OLDEB_R");
+                                                  }
+                                                  if (
+                                                    value === "OLDEB_C" ||
+                                                    value === "OLDEB_U"
+                                                  ) {
+                                                    arrayVal.push(
+                                                      "OLDEB_PROPRIETAIRE_C",
+                                                      "OLDEB_R",
+                                                    );
+                                                  }
                                                   setFieldValue(
                                                     `${idxPD}.groupeFonctionnalitesDroits`,
                                                     [
@@ -283,6 +298,36 @@ const LienProfilInner = ({ typeDroitList }: { typeDroitList: any[] }) => {
                                                     arrayVal.push(
                                                       "ATLAS_C",
                                                       "ATLAS_D",
+                                                    );
+                                                  }
+                                                  if (
+                                                    value === "OLDEB_U" &&
+                                                    !droitsActuels.includes(
+                                                      "OLDEB_C",
+                                                    )
+                                                  ) {
+                                                    arrayVal.push(
+                                                      "OLDEB_PROPRIETAIRE_C",
+                                                    );
+                                                  }
+
+                                                  if (value === "OLDEB_R") {
+                                                    arrayVal.push(
+                                                      "OLDEB_C",
+                                                      "OLDEB_D",
+                                                      "OLDEB_U",
+                                                      "OLDEB_PROPRIETAIRE_C",
+                                                    );
+                                                  }
+
+                                                  if (
+                                                    value === "OLDEB_C" &&
+                                                    !droitsActuels.includes(
+                                                      "OLDEB_U",
+                                                    )
+                                                  ) {
+                                                    arrayVal.push(
+                                                      "OLDEB_PROPRIETAIRE_C",
                                                     );
                                                   }
 

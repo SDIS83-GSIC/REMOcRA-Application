@@ -3,6 +3,17 @@
   "clients": [
     {
       "clientId": "remocra",
+      "defaultClientScopes": [
+        "basic",
+        "role_list",
+        "profile",
+        "email",
+        "roles",
+        "web-origins",
+        "acr",
+        "groups",
+        "kc-admin-api"
+      ],
       "enabled": true,
       "protocol": "openid-connect",
       "clientAuthenticatorType": "client-secret",

@@ -26,6 +26,7 @@ import remocra.db.jooq.bindings.GeometryBinding
 import remocra.db.jooq.bindings.ZonedDateTimeBinding
 import remocra.db.jooq.entrepotsig.Entrepotsig
 import remocra.db.jooq.remocra.enums.TypeAire
+import remocra.db.jooq.remocra.enums.TypeAmenagement
 import java.time.ZonedDateTime
 import java.util.UUID
 import javax.annotation.processing.Generated
@@ -98,7 +99,7 @@ open class VDfciAireSig(
      * The column
      * <code>entrepotsig.v_dfci_aire_sig.v_dfci_aire_sig_amenagement</code>.
      */
-    val AMENAGEMENT: TableField<Record, Boolean?> = createField(DSL.name("v_dfci_aire_sig_amenagement"), SQLDataType.BOOLEAN, this, "")
+    val AMENAGEMENT: TableField<Record, TypeAmenagement?> = createField(DSL.name("v_dfci_aire_sig_amenagement"), SQLDataType.VARCHAR.asEnumDataType(TypeAmenagement::class.java), this, "")
 
     /**
      * The column

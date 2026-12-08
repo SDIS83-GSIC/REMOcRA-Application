@@ -2,6 +2,7 @@ package remocra.data
 
 import org.locationtech.jts.geom.Geometry
 import remocra.db.jooq.remocra.enums.TypeAire
+import remocra.db.jooq.remocra.enums.TypeAmenagement
 import remocra.db.jooq.remocra.tables.pojos.DfciAire
 import java.time.ZonedDateTime
 import java.util.UUID
@@ -10,8 +11,8 @@ data class DfciAireData(
     override val id: UUID,
     override val code: String,
     override val version: Int,
-    val dfciAireAmenagement: Boolean,
-    val dfciAireDateGps: ZonedDateTime,
+    val dfciAireAmenagement: TypeAmenagement?,
+    val dfciAireDateGps: ZonedDateTime?,
     val dfciAireGrandeDimension: Double?,
     val dfciAirePetiteDimension: Double?,
     val dfciAireType: TypeAire,

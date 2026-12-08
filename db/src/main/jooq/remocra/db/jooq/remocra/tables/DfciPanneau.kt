@@ -94,32 +94,32 @@ open class DfciPanneau(
     /**
      * The column <code>remocra.dfci_panneau.dfci_panneau_type</code>.
      */
-    val TYPE: TableField<Record, TypePanneau?> = createField(DSL.name("dfci_panneau_type"), SQLDataType.VARCHAR.nullable(false).asEnumDataType(TypePanneau::class.java), this, "")
+    val TYPE: TableField<Record, TypePanneau?> = createField(DSL.name("dfci_panneau_type"), SQLDataType.VARCHAR.asEnumDataType(TypePanneau::class.java), this, "")
 
     /**
      * The column <code>remocra.dfci_panneau.dfci_panneau_etat</code>.
      */
-    val ETAT: TableField<Record, Boolean?> = createField(DSL.name("dfci_panneau_etat"), SQLDataType.BOOLEAN.nullable(false), this, "")
+    val ETAT: TableField<Record, Boolean?> = createField(DSL.name("dfci_panneau_etat"), SQLDataType.BOOLEAN, this, "")
 
     /**
      * The column <code>remocra.dfci_panneau.dfci_panneau_bzero</code>.
      */
-    val BZERO: TableField<Record, TypeBzero?> = createField(DSL.name("dfci_panneau_bzero"), SQLDataType.VARCHAR.nullable(false).asEnumDataType(TypeBzero::class.java), this, "")
+    val BZERO: TableField<Record, TypeBzero?> = createField(DSL.name("dfci_panneau_bzero"), SQLDataType.VARCHAR.asEnumDataType(TypeBzero::class.java), this, "")
 
     /**
      * The column <code>remocra.dfci_panneau.dfci_panneau_date_gps</code>.
      */
-    val DATE_GPS: TableField<Record, ZonedDateTime?> = createField(DSL.name("dfci_panneau_date_gps"), SQLDataType.TIMESTAMPWITHTIMEZONE(6).nullable(false), this, "", ZonedDateTimeBinding())
+    val DATE_GPS: TableField<Record, ZonedDateTime?> = createField(DSL.name("dfci_panneau_date_gps"), SQLDataType.TIMESTAMPWITHTIMEZONE(6), this, "", ZonedDateTimeBinding())
 
     /**
      * The column <code>remocra.dfci_panneau.dfci_panneau_position</code>.
      */
-    val POSITION: TableField<Record, TypePosition?> = createField(DSL.name("dfci_panneau_position"), SQLDataType.VARCHAR.nullable(false).asEnumDataType(TypePosition::class.java), this, "")
+    val POSITION: TableField<Record, TypePosition?> = createField(DSL.name("dfci_panneau_position"), SQLDataType.VARCHAR.asEnumDataType(TypePosition::class.java), this, "")
 
     /**
      * The column <code>remocra.dfci_panneau.dfci_panneau_equipement</code>.
      */
-    val EQUIPEMENT: TableField<Record, TypeEquipement?> = createField(DSL.name("dfci_panneau_equipement"), SQLDataType.VARCHAR.nullable(false).asEnumDataType(TypeEquipement::class.java), this, "")
+    val EQUIPEMENT: TableField<Record, TypeEquipement?> = createField(DSL.name("dfci_panneau_equipement"), SQLDataType.VARCHAR.asEnumDataType(TypeEquipement::class.java), this, "")
 
     /**
      * The column <code>remocra.dfci_panneau.dfci_panneau_dfci_piste_id</code>.
@@ -129,12 +129,12 @@ open class DfciPanneau(
     /**
      * The column <code>remocra.dfci_panneau.dfci_panneau_num_piste</code>.
      */
-    val NUM_PISTE: TableField<Record, Boolean?> = createField(DSL.name("dfci_panneau_num_piste"), SQLDataType.BOOLEAN.nullable(false), this, "")
+    val NUM_PISTE: TableField<Record, Boolean?> = createField(DSL.name("dfci_panneau_num_piste"), SQLDataType.BOOLEAN, this, "")
 
     /**
      * The column <code>remocra.dfci_panneau.dfci_panneau_libelle_piste</code>.
      */
-    val LIBELLE_PISTE: TableField<Record, Boolean?> = createField(DSL.name("dfci_panneau_libelle_piste"), SQLDataType.BOOLEAN.nullable(false), this, "")
+    val LIBELLE_PISTE: TableField<Record, Boolean?> = createField(DSL.name("dfci_panneau_libelle_piste"), SQLDataType.BOOLEAN, this, "")
 
     /**
      * The column <code>remocra.dfci_panneau.dfci_panneau_remarque</code>.

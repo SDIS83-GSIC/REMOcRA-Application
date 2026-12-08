@@ -5,6 +5,7 @@ package remocra.db.jooq.remocra.tables.pojos
 
 import org.locationtech.jts.geom.Geometry
 import remocra.db.jooq.remocra.enums.TypeAire
+import remocra.db.jooq.remocra.enums.TypeAmenagement
 import java.io.Serializable
 import java.time.ZonedDateTime
 import java.util.UUID
@@ -22,8 +23,7 @@ import javax.annotation.processing.Generated
 @Suppress("warnings")
 data class DfciAire(
     val dfciAireId: UUID,
-    val dfciAireAmenagement: Boolean,
-    val dfciAireDateGps: ZonedDateTime,
+    val dfciAireDateGps: ZonedDateTime?,
     val dfciAireGrandeDimension: Double?,
     val dfciAirePetiteDimension: Double?,
     val dfciAireType: TypeAire,
@@ -32,6 +32,7 @@ data class DfciAire(
     val dfciAireRemarque: String?,
     val dfciAireCode: String,
     val dfciAireVersion: Int,
+    val dfciAireAmenagement: TypeAmenagement?,
 ) : Serializable {
 
     override fun equals(other: Any?): Boolean {
@@ -48,10 +49,11 @@ data class DfciAire(
         if (this.dfciAireId != o.dfciAireId) {
             return false
         }
-        if (this.dfciAireAmenagement != o.dfciAireAmenagement) {
-            return false
-        }
-        if (this.dfciAireDateGps != o.dfciAireDateGps) {
+        if (this.dfciAireDateGps == null) {
+            if (o.dfciAireDateGps != null) {
+                return false
+            }
+        } else if (this.dfciAireDateGps != o.dfciAireDateGps) {
             return false
         }
         if (this.dfciAireGrandeDimension == null) {
@@ -94,6 +96,13 @@ data class DfciAire(
         if (this.dfciAireVersion != o.dfciAireVersion) {
             return false
         }
+        if (this.dfciAireAmenagement == null) {
+            if (o.dfciAireAmenagement != null) {
+                return false
+            }
+        } else if (this.dfciAireAmenagement != o.dfciAireAmenagement) {
+            return false
+        }
         return true
     }
 
@@ -101,8 +110,7 @@ data class DfciAire(
         val prime = 31
         var result = 1
         result = prime * result + this.dfciAireId.hashCode()
-        result = prime * result + this.dfciAireAmenagement.hashCode()
-        result = prime * result + this.dfciAireDateGps.hashCode()
+        result = prime * result + (if (this.dfciAireDateGps == null) 0 else this.dfciAireDateGps.hashCode())
         result = prime * result + (if (this.dfciAireGrandeDimension == null) 0 else this.dfciAireGrandeDimension.hashCode())
         result = prime * result + (if (this.dfciAirePetiteDimension == null) 0 else this.dfciAirePetiteDimension.hashCode())
         result = prime * result + this.dfciAireType.hashCode()
@@ -111,6 +119,7 @@ data class DfciAire(
         result = prime * result + (if (this.dfciAireRemarque == null) 0 else this.dfciAireRemarque.hashCode())
         result = prime * result + this.dfciAireCode.hashCode()
         result = prime * result + this.dfciAireVersion.hashCode()
+        result = prime * result + (if (this.dfciAireAmenagement == null) 0 else this.dfciAireAmenagement.hashCode())
         return result
     }
 
@@ -118,7 +127,6 @@ data class DfciAire(
         val sb = StringBuilder("DfciAire (")
 
         sb.append(dfciAireId)
-        sb.append(", ").append(dfciAireAmenagement)
         sb.append(", ").append(dfciAireDateGps)
         sb.append(", ").append(dfciAireGrandeDimension)
         sb.append(", ").append(dfciAirePetiteDimension)
@@ -128,6 +136,7 @@ data class DfciAire(
         sb.append(", ").append(dfciAireRemarque)
         sb.append(", ").append(dfciAireCode)
         sb.append(", ").append(dfciAireVersion)
+        sb.append(", ").append(dfciAireAmenagement)
 
         sb.append(")")
         return sb.toString()

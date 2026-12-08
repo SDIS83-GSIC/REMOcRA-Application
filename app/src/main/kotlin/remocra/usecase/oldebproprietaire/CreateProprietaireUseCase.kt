@@ -15,7 +15,7 @@ import remocra.usecase.AbstractCUDUseCase
 
 class CreateProprietaireUseCase @Inject constructor(private val proprietaireRepository: ProprietaireRepository) : AbstractCUDUseCase<OldebProprietaireForm>(TypeOperation.INSERT) {
     override fun checkDroits(userInfo: WrappedUserInfo) {
-        if (!userInfo.hasDroit(droitWeb = Droit.OLDEB_C)) {
+        if (!userInfo.hasDroit(droitWeb = Droit.OLDEB_PROPRIETAIRE_C)) {
             throw RemocraResponseException(ErrorType.OLDEB_PROPRIETAIRE_FORBIDDEN_INSERT)
         }
     }

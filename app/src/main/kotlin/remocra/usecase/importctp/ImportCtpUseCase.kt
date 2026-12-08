@@ -59,7 +59,6 @@ constructor(
     private val updatePeiUseCase: UpdatePeiUseCase,
     private val movePeiUseCase: MovePeiUseCase,
     private val createVisiteUseCase: CreateVisiteUseCase,
-    private val transactionManager: TransactionManager,
     private val checkZoneCompetenceContainsUseCase: CheckZoneCompetenceContainsUseCase,
 ) :
     AbstractUseCase() {
@@ -455,8 +454,12 @@ constructor(
         INT,
     }
 
-    internal fun addVisiteFromImportCtp(visitesData: LigneImportCtpVisiteData, userInfo: WrappedUserInfo) {
-        transactionManager.transactionResult {
+    internal fun addVisiteFromImportCtp(
+        visitesData: LigneImportCtpVisiteData,
+        userInfo: WrappedUserInfo,
+        mainTransactionManager: TransactionManager,
+    ) {
+        mainTransactionManager.transactionResult(wrapInsideTransaction = false) {
             createVisiteUseCase.execute(
                 userInfo,
                 VisiteData(
@@ -477,7 +480,7 @@ constructor(
                     ),
                     isFromImportCtp = true,
                 ),
-                transactionManager,
+                mainTransactionManager,
             )
 
             // L'export CTP fourni les coordonnées en EPSG:4326,
@@ -498,7 +501,7 @@ constructor(
                         geometryProjectionTo,
                         visitesData.importPeiId,
                     ),
-                    transactionManager,
+                    mainTransactionManager,
                 )
             }
         }

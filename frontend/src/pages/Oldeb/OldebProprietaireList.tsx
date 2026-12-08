@@ -27,7 +27,7 @@ const OldebProprietaireList = () => {
         icon={<IconProprietaire />}
         title={"Liste des propriétaires"}
         right={
-          hasDroit(user, TYPE_DROIT.OLDEB_C) && (
+          hasDroit(user, TYPE_DROIT.OLDEB_PROPRIETAIRE_C) && (
             <CreateButton
               href={URLS.OLDEB_PROPRIETAIRE_CREATE}
               title={"Créer un propriétaire"}

@@ -42,14 +42,12 @@ class ValideIncomingTournee @Inject constructor(
             gestionPhoto(tourneeId, logManager)
 
             try {
-                // on désactive les triggers pour éviter le lancer les évènements pour chaque insert,
-                // et notament de la vue v_pei_visite_date
-                // on les lancera à la fin
-                visiteRepository.disableTriggerOnInsertVisite()
+                // On désactive le refresh trigger de v_pei_visite_date uniquement pour cette transaction
+                // pour éviter un refresh à chaque insert ; un refresh global est lancé en fin de batch.
+                visiteRepository.skipVisiteRefreshForCurrentTransaction()
                 logManager.info("Gestion des visites")
                 gestionVisites(tourneeId, userInfo, logManager, mainTransaction)
             } finally {
-                visiteRepository.enableTriggerOnInsertVisite()
                 materializedViewRepository.refreshViewVisites()
             }
 

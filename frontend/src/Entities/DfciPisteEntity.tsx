@@ -8,9 +8,9 @@ export enum TypeImpraticabilite {
 }
 
 export enum TypeTravaux {
-  CREER = "Créer",
+  CREATION = "Création",
   CONFORMITE = "Conformité",
-  ENTRETENIR = "Entretenir",
+  MCO = "MCO",
 }
 
 export enum TypeVoie {
@@ -40,13 +40,6 @@ export enum TypeCroisement {
   SANS = "Sans croisement",
 }
 
-export enum TypeProgramme {
-  IF = "IF",
-  MCO = "MCO",
-  AMP = "AMP",
-  AUTRE = "Autre",
-}
-
 export const listTypeImpraticabilite =
   idCodeLibelleFromEnum(TypeImpraticabilite);
 export const listTypeTravaux = idCodeLibelleFromEnum(TypeTravaux);
@@ -54,35 +47,34 @@ export const listTypeVoie = idCodeLibelleFromEnum(TypeVoie);
 export const listTypeImpasse = idCodeLibelleFromEnum(TypeImpasse);
 export const listTypeFoncier = idCodeLibelleFromEnum(TypeFoncier);
 export const listTypeCroisement = idCodeLibelleFromEnum(TypeCroisement);
-export const listTypeProgramme = idCodeLibelleFromEnum(TypeProgramme);
 
 export type DfciPisteEntity = {
   dfciPisteId: string;
   dfciPisteAdresse: string | null;
   dfciPisteAnneeProgramme: number | null;
   dfciPisteAnneeTravaux: number | null;
-  dfciPisteCirculation: boolean;
-  dfciPisteDateGps: Date;
+  dfciPisteCirculation: boolean | null;
+  dfciPisteDateGps: Date | null;
   dfciPisteLibelle: string;
   dfciPisteNumero: string;
-  dfciPisteOuverture: boolean;
-  dfciPistePraticabilite: boolean;
+  dfciPisteOuverture: boolean | null;
+  dfciPistePraticabilite: boolean | null;
   dfciPisteEstDfci: boolean;
-  dfciPisteRetournement: boolean;
-  dfciPisteNumTroncon: number;
-  dfciPisteNumObjectif: number | null;
+  dfciPisteRetournement: boolean | null;
+  dfciPisteNumTroncon: number | null;
+  dfciPisteNumObjectif: string | null;
   dfciPisteLibelleObjectif: string | null;
   dfciPisteGeometrie: string;
   dfciPisteRemarque: string | null;
   dfciPisteImpraticabilite: TypeImpraticabilite | null;
   dfciPisteTravaux: TypeTravaux | null;
   dfciPisteVoie: TypeVoie;
-  dfciPisteImpasse: TypeImpasse;
+  dfciPisteImpasse: TypeImpasse | null;
   dfciPisteFoncier: TypeFoncier | null;
-  dfciPisteCroisement: TypeCroisement;
-  dfciPisteProgramme: TypeProgramme | null;
+  dfciPisteCroisement: TypeCroisement | null;
+  dfciPisteProgramme: string | null;
   dfciPisteDfciCategoriePisteId: string;
-  dfciPisteDfciMassifId: string;
+  dfciPisteDfciMassifId: string | null;
   dfciPisteDfciPrestataireId: string | null;
   dfciPisteDfciOuvrageId: string | null;
   dfciPisteCode: string;

@@ -5,6 +5,7 @@ package remocra.db.jooq.entrepotsig.tables.pojos
 
 import org.locationtech.jts.geom.Geometry
 import remocra.db.jooq.remocra.enums.TypeAire
+import remocra.db.jooq.remocra.enums.TypeAmenagement
 import java.io.Serializable
 import java.time.ZonedDateTime
 import java.util.UUID
@@ -22,7 +23,7 @@ import javax.annotation.processing.Generated
 @Suppress("warnings")
 data class VDfciAireSig(
     val vDfciAireSigId: UUID?,
-    val vDfciAireSigAmenagement: Boolean?,
+    val vDfciAireSigAmenagement: TypeAmenagement?,
     val vDfciAireSigDateGps: ZonedDateTime?,
     val vDfciAireSigGrandeDimension: Double?,
     val vDfciAireSigPetiteDimension: Double?,

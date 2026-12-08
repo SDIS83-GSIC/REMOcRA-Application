@@ -8,16 +8,18 @@ import remocra.data.ApiVisiteSpecifiqueData
 import remocra.data.CreationVisiteCtrl
 import remocra.data.VisiteData
 import remocra.db.jooq.remocra.enums.TypeVisite
+import remocra.db.jooq.remocra.tables.pojos.Document
 import remocra.db.jooq.remocra.tables.pojos.Visite
 import remocra.db.jooq.remocra.tables.pojos.VisiteCtrlDebitPression
 import remocra.db.jooq.remocra.tables.references.ANOMALIE
 import remocra.db.jooq.remocra.tables.references.ANOMALIE_CATEGORIE
+import remocra.db.jooq.remocra.tables.references.DOCUMENT
 import remocra.db.jooq.remocra.tables.references.L_VISITE_ANOMALIE
+import remocra.db.jooq.remocra.tables.references.L_VISITE_DOCUMENT
 import remocra.db.jooq.remocra.tables.references.PEI
 import remocra.db.jooq.remocra.tables.references.POIDS_ANOMALIE
 import remocra.db.jooq.remocra.tables.references.VISITE
 import remocra.db.jooq.remocra.tables.references.VISITE_CTRL_DEBIT_PRESSION
-import remocra.db.jooq.remocra.tables.references.V_PEI_VISITE_DATE
 import java.time.ZonedDateTime
 import java.util.UUID
 
@@ -357,14 +359,23 @@ class VisiteRepository
             .fetchSingleInto()
     }
 
-    fun hasRecepAndROI(idPei: UUID): Boolean {
-        return dsl.fetchExists(
-            DSL.selectOne().from(V_PEI_VISITE_DATE)
-                .where(V_PEI_VISITE_DATE.PEI_ID.eq(idPei))
-                .and(V_PEI_VISITE_DATE.LAST_RECEPTION.isNotNull)
-                .and(V_PEI_VISITE_DATE.LAST_RECO_INIT.isNotNull),
+    /**
+     * Retourne vrai si le PEI a au moins une visite de réception et une ROI
+     * N'utilise pas la vue V_PEI_VISITE_DATE car doit être utilisable dans un contexte d'insertion de visite en masse : import CTP, synchro mobile, saisies d'une tournée
+     *
+     * @param peiId UUID
+     * @return boolean
+     */
+    fun hasRecepAndROI(peiId: UUID): Boolean =
+        dsl.fetchExists(
+            DSL.selectOne().from(VISITE)
+                .where(VISITE.PEI_ID.eq(peiId))
+                .and(VISITE.TYPE_VISITE.eq(TypeVisite.RECEPTION)),
+        ) && dsl.fetchExists(
+            DSL.selectOne().from(VISITE)
+                .where(VISITE.PEI_ID.eq(peiId))
+                .and(VISITE.TYPE_VISITE.eq(TypeVisite.RECO_INIT)),
         )
-    }
 
     fun getAllVisiteDates(peiId: UUID): List<ZonedDateTime?> =
         dsl.select(VISITE.DATE)
@@ -373,11 +384,8 @@ class VisiteRepository
             .orderBy(VISITE.DATE.desc())
             .fetch(VISITE.DATE)
 
-    fun disableTriggerOnInsertVisite() =
-        dsl.execute("ALTER TABLE ${VISITE.qualifiedName} DISABLE TRIGGER trg_visite_insert_refresh_pei_visite_date;")
-
-    fun enableTriggerOnInsertVisite() =
-        dsl.execute("ALTER TABLE ${VISITE.qualifiedName} ENABLE TRIGGER trg_visite_insert_refresh_pei_visite_date;")
+    fun skipVisiteRefreshForCurrentTransaction() =
+        dsl.execute("SELECT set_config('remocra.skip_visite_refresh', 'on', true);")
 
     fun visiteTypeExistsAfterSpecifiedDate(peiId: UUID, typeVisite: TypeVisite, visiteDate: ZonedDateTime): Boolean {
         return dsl.fetchExists(
@@ -387,4 +395,17 @@ class VisiteRepository
                 .and(VISITE.DATE.gt(visiteDate)),
         )
     }
+
+    fun getDocumentsByVisiteId(visiteId: UUID): Collection<Document> =
+        dsl.select(*DOCUMENT.fields())
+            .from(DOCUMENT)
+            .join(L_VISITE_DOCUMENT)
+            .on(DOCUMENT.ID.eq(L_VISITE_DOCUMENT.DOCUMENT_ID))
+            .where(L_VISITE_DOCUMENT.VISITE_ID.eq(visiteId))
+            .fetchInto()
+
+    fun deleteVisiteDocumentByVisiteId(visiteId: UUID) =
+        dsl.deleteFrom(L_VISITE_DOCUMENT)
+            .where(L_VISITE_DOCUMENT.VISITE_ID.eq(visiteId))
+            .execute()
 }
