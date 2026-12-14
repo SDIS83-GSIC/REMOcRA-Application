@@ -393,7 +393,7 @@ class CalculDispoUseCase @Inject constructor(
             }
 
             CodeSdis.SDIS_89 -> false
-            CodeSdis.SDIS_95 -> isPressionInsuffisanteDefault(pei)
+            CodeSdis.SDIS_95 -> isPressionRenseigneeEtDansIntervalle(pei, 0.0..<1.0)
             CodeSdis.SDIS_971 -> isPressionInsuffisanteDefault(pei)
             CodeSdis.SDIS_973 -> false
             CodeSdis.BSPP -> false
@@ -461,7 +461,7 @@ class CalculDispoUseCase @Inject constructor(
             CodeSdis.SDIS_78 -> false
             CodeSdis.SDIS_83 -> isPressionTropEleveeDefault(pei)
             CodeSdis.SDIS_89 -> false
-            CodeSdis.SDIS_95 -> false
+            CodeSdis.SDIS_95 -> isPressionRenseigneeEtSuperieureA(pei, 16.0)
             CodeSdis.SDIS_971 -> isPressionRenseigneeEtSuperieureOuEgaleA(pei, 7.0)
             CodeSdis.SDIS_973 -> false
             CodeSdis.BSPP -> false
@@ -517,7 +517,7 @@ class CalculDispoUseCase @Inject constructor(
             }
 
             CodeSdis.SDIS_89 -> false
-            CodeSdis.SDIS_95 -> isPressionDynamiqueInsuffisanteDefault(pei)
+            CodeSdis.SDIS_95 -> isPressionDynamiqueRenseigneeEtDansIntervalle(pei, 0.1..<1.0)
             CodeSdis.SDIS_971 -> isPressionDynamiqueInsuffisanteDefault(pei)
             CodeSdis.SDIS_973 -> pei.pressionDynamique == null
             CodeSdis.BSPP -> false
@@ -597,7 +597,7 @@ class CalculDispoUseCase @Inject constructor(
             CodeSdis.SDIS_78 -> false
             CodeSdis.SDIS_83 -> isPressionDynamiqueTropEleveeDefault(pei)
             CodeSdis.SDIS_89 -> false
-            CodeSdis.SDIS_95 -> false
+            CodeSdis.SDIS_95 -> isPressionDynamiqueRenseigneeEtSuperieureA(pei, 16.0)
             CodeSdis.SDIS_971 -> isPressionDynamiqueRenseigneeEtSuperieureOuEgaleA(pei, 6.0)
             CodeSdis.SDIS_973 -> false
             CodeSdis.BSPP -> false
@@ -712,22 +712,16 @@ class CalculDispoUseCase @Inject constructor(
                 if (pei.diametreId == null) {
                     return false
                 }
-                if (isDiametre80(pei)) {
-                    if (isDebitRenseigneEtInferieurA(pei, 15)) {
-                        return true
-                    }
+
+                return when (ensureDiametre(pei).diametreCode) {
+                    GlobalConstants.DIAMETRE_70,
+                    GlobalConstants.DIAMETRE_80,
+                    GlobalConstants.DIAMETRE_100,
+                    -> isDebitRenseigneEtDansIntervalle(pei, 0..<30)
+
+                    GlobalConstants.DIAMETRE_150 -> isDebitRenseigneEtDansIntervalle(pei, 0..<60)
+                    else -> false
                 }
-                if (isDiametre100(pei)) {
-                    if (isDebitRenseigneEtInferieurA(pei, 30)) {
-                        return true
-                    }
-                }
-                if (isDiametre150(pei)) {
-                    if (isDebitRenseigneEtInferieurA(pei, 60)) {
-                        return true
-                    }
-                }
-                return false
             }
             CodeSdis.SDIS_971 -> isDebitNullOuInferieurA(pei, 30)
             CodeSdis.SDIS_973 -> isDebitNullOuInferieurA(pei, 30)
@@ -884,25 +878,15 @@ class CalculDispoUseCase @Inject constructor(
             CodeSdis.SDIS_83 -> isDebitNonConformeDefault(pei)
             CodeSdis.SDIS_89 -> isDebitRenseigneEtDansIntervalle(pei, 15..29)
             CodeSdis.SDIS_95 -> {
-                if (pei.diametre == null) {
+                if (pei.diametreId == null) {
                     return false
                 }
-                if (isDiametre80(pei)) {
-                    if (isDebitRenseigneEtDansIntervalle(pei, 15..29)) {
-                        return true
-                    }
+
+                return when (ensureDiametre(pei).diametreCode) {
+                    GlobalConstants.DIAMETRE_100 -> isDebitRenseigneEtDansIntervalle(pei, 30..<60)
+                    GlobalConstants.DIAMETRE_150 -> isDebitRenseigneEtDansIntervalle(pei, 60..<120)
+                    else -> false
                 }
-                if (isDiametre100(pei)) {
-                    if (isDebitRenseigneEtDansIntervalle(pei, 30..59)) {
-                        return true
-                    }
-                }
-                if (isDiametre150(pei)) {
-                    if (isDebitRenseigneEtDansIntervalle(pei, 60..119)) {
-                        return true
-                    }
-                }
-                return false
             }
             CodeSdis.SDIS_971 -> {
                 return if (pei.diametreId == null) {
@@ -959,7 +943,22 @@ class CalculDispoUseCase @Inject constructor(
             CodeSdis.SDIS_78 -> false
             CodeSdis.SDIS_83 -> isDebitTropEleveDefault(pei)
             CodeSdis.SDIS_89 -> false
-            CodeSdis.SDIS_95 -> false
+            CodeSdis.SDIS_95 -> {
+                if (pei.diametreId == null) {
+                    return false
+                }
+
+                when (ensureDiametre(pei).diametreCode) {
+                    GlobalConstants.DIAMETRE_70,
+                    GlobalConstants.DIAMETRE_80,
+                    -> return isDebitRenseigneEtSuperieurA(pei, 90)
+
+                    GlobalConstants.DIAMETRE_100 -> return isDebitRenseigneEtSuperieurA(pei, 130)
+                    GlobalConstants.DIAMETRE_150 -> return isDebitRenseigneEtSuperieurA(pei, 150)
+                }
+
+                return false
+            }
             CodeSdis.SDIS_971 -> false
             CodeSdis.SDIS_973 -> false
             CodeSdis.BSPP -> false
