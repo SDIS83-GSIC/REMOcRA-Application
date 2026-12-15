@@ -550,7 +550,7 @@ class CalculDispoUseCase @Inject constructor(
                 false
             }
             CodeSdis.SDIS_66 -> false
-            CodeSdis.SDIS_71 -> isPressionDynamiqueRenseigneeEtDansIntervalle(pei, 1.0..<2.0)
+            CodeSdis.SDIS_71 -> false
             CodeSdis.SDIS_77 -> false
             CodeSdis.SDIS_78 -> isPressionDynamiqueRenseigneeEtSuperieureA(pei, 0.0) &&
                 isPressionDynamiqueRenseigneeEtInferieureA(pei, 1.0)
