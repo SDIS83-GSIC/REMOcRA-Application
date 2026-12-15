@@ -103,12 +103,17 @@ GEOSERVER_PASSWORD=xxxxxxxxxxxxxxxxx
 |===
 | | Variable | Description | Valeur par défaut
 
-.5+| *Base de données*
+.10+| *Base de données*
 | POSTGRES_DB_HOSTNAME | Nom d’hôte de la base de données PostgreSQL |
 | POSTGRES_DB_NAME | Nom de la base de données PostgreSQL (par défaut _remocra_) | remocra
 | POSTGRES_DB_USERNAME | Nom de l’utilisateur PostgreSQL (par défaut _remocra_)  | remocra
 | POSTGRES_DB_PASSWORD | Mot de passe de l’utilisateur PostgreSQL  |
 | POSTGRES_DB_PORT | Port de la base de données PostgreSQL | 5432
+| POSTGRES_DB_MAX_POOL_SIZE | Optionnelle. Taille maximale du pool de connexions HikariCP (nombre max de connexions actives + idle). À renseigner uniquement en cas de besoin spécifique. | 10
+| POSTGRES_DB_CONNECTION_TIMEOUT | Optionnelle. Temps d’attente maximal (en millisecondes) pour obtenir une connexion depuis le pool HikariCP. À renseigner uniquement en cas de besoin spécifique. | 30000
+| POSTGRES_DB_KEEPALIVE_TIME | Optionnelle. Intervalle HikariCP (en millisecondes) entre les vérifications des connexions inactives. À renseigner uniquement en cas de besoin spécifique. | 300000
+| POSTGRES_DB_MAX_LIFETIME | Optionnelle. Durée de vie maximale (en millisecondes) d’une connexion dans le pool HikariCP. À renseigner uniquement en cas de besoin spécifique. | 900000
+| POSTGRES_DB_IDLE_TIMEOUT | Optionnelle. Durée maximale (en millisecondes) d’inactivité d’une connexion dans le pool HikariCP avant fermeture. À renseigner uniquement en cas de besoin spécifique. | 600000
 .7+| *Informations pour l’application REMOcRA*
 | REMOCRA_URL | L’adresse https permettant à accéder à l’interface REMOcRA sans “/” à la fin.  |
 | CODE_SDIS | Code du SDIS, doit correspondre à une valeur de l’énumération présente dans le fichier : https://github.com/SDIS83-GSIC/REMOcRA-Application/blob/master/app/src/main/kotlin/remocra/data/enums/CodeSdis.kt[] |
