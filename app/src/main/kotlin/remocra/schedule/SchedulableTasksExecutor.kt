@@ -108,7 +108,11 @@ constructor(
             // On wrappe dans l'objet qui va bien
             val wrappedUserInfo = WrappedUserInfo()
             wrappedUserInfo.userInfo = userInfoSysteme
-            start(logManagerFactory.create(), wrappedUserInfo)
+            try {
+                start(logManagerFactory.create(), wrappedUserInfo)
+            } catch (e: Exception) {
+                logger.error("Erreur lors du lancement de la tâche planifiée ${getType()}", e)
+            }
             if (isActive) {
                 schedule(scheduleTime)
             }
