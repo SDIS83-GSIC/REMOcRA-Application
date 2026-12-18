@@ -283,11 +283,12 @@ constructor(
             }
         }
 
-        return numerotationRepository.getMaxPeiNumeroInterneByCommuneBetween(
+        val maxNumeroInterne = numerotationRepository.getMaxPeiNumeroInterneByCommuneBetween(
             communeId = pei.peiCommuneId!!,
             min = seed,
             max = maxValue,
-        ).plus(1)
+        )
+        return maxNumeroInterne?.plus(1) ?: seed
     }
 
     /**
