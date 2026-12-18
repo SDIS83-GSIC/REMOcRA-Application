@@ -1,0 +1,1 @@
+ALTER TABLE remocra.dfci_conflit drop constraint dfci_conflit_dfci_conflit_champ_key;

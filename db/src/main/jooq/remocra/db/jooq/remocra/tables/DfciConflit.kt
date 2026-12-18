@@ -24,7 +24,6 @@ import org.jooq.impl.SQLDataType
 import org.jooq.impl.TableImpl
 import remocra.db.jooq.bindings.ZonedDateTimeBinding
 import remocra.db.jooq.remocra.Remocra
-import remocra.db.jooq.remocra.keys.DFCI_CONFLIT_DFCI_CONFLIT_CHAMP_KEY
 import remocra.db.jooq.remocra.keys.DFCI_CONFLIT_DFCI_CONFLIT_ELEMENT_ID_DFCI_CONFLIT_CHAMP_KEY
 import remocra.db.jooq.remocra.keys.DFCI_CONFLIT_PKEY
 import java.time.ZonedDateTime
@@ -131,7 +130,7 @@ open class DfciConflit(
     constructor() : this(DSL.name("dfci_conflit"), null)
     override fun getSchema(): Schema? = if (aliased()) null else Remocra.REMOCRA
     override fun getPrimaryKey(): UniqueKey<Record> = DFCI_CONFLIT_PKEY
-    override fun getUniqueKeys(): List<UniqueKey<Record>> = listOf(DFCI_CONFLIT_DFCI_CONFLIT_CHAMP_KEY, DFCI_CONFLIT_DFCI_CONFLIT_ELEMENT_ID_DFCI_CONFLIT_CHAMP_KEY)
+    override fun getUniqueKeys(): List<UniqueKey<Record>> = listOf(DFCI_CONFLIT_DFCI_CONFLIT_ELEMENT_ID_DFCI_CONFLIT_CHAMP_KEY)
     override fun `as`(alias: String): DfciConflit = DfciConflit(DSL.name(alias), this)
     override fun `as`(alias: Name): DfciConflit = DfciConflit(alias, this)
     override fun `as`(alias: Table<*>): DfciConflit = DfciConflit(alias.qualifiedName, this)
