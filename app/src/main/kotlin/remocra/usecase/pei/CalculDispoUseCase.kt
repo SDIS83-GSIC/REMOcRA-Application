@@ -610,7 +610,7 @@ class CalculDispoUseCase @Inject constructor(
             CodeSdis.SDIS_01 -> isDebitNullOuInferieurA(pei, 30)
             CodeSdis.SDIS_09 -> isDebitRenseigneEtInferieurA(pei, 15)
             CodeSdis.SDIS_16 -> isDebitNullOuInferieurA(pei, 15)
-            CodeSdis.SDIS_21 -> isDebitRenseigneEtInferieurA(pei, 30)
+            CodeSdis.SDIS_21 -> isDebitRenseigneEtInferieurA(pei, 27)
             CodeSdis.SDIS_22 -> {
                 return if (pei.nature!!.natureCode == GlobalConstants.NATURE_22_PIBI_ETUDE) { // Si PEI en étude, alors indispo
                     true
@@ -761,7 +761,15 @@ class CalculDispoUseCase @Inject constructor(
             }
             CodeSdis.SDIS_09 -> isDebitRenseigneEtDansIntervalle(pei, 15..29)
             CodeSdis.SDIS_16 -> isDebitRenseigneEtDansIntervalle(pei, 15..29)
-            CodeSdis.SDIS_21 -> isDebitRenseigneEtDansIntervalle(pei, 30..59)
+            CodeSdis.SDIS_21 -> {
+                // Sans diamètre, on applique la règle ayant le plus grand handicap opérationnel (Ø 150)
+                val intervalle = when {
+                    pei.diametreId == null || isDiametre150(pei) -> 27..108
+                    isDiametre100(pei) -> 27..53
+                    else -> 27..29
+                }
+                isDebitRenseigneEtDansIntervalle(pei, intervalle)
+            }
             CodeSdis.SDIS_22 -> {
                 return if (pei.diametreId == null) {
                     // Si le diamètre est null, on applique la règle ayant le plus grand handicap opérationnel = Ø 80
